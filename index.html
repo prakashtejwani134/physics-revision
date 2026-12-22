@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics XII Quick Revision</title>
+<script>document.documentElement.className='js'</script>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f7;--panel:#ffffff;--ink:#0b1630;--soft:#4a5577;--band:#0b1f4b;--bandink:#ffffff;--acc:#e0115f;--acc2:#fde7ef;--line:#d6dceb;--chip:#e4e9f5}
+@media(prefers-color-scheme:dark){:root{--bg:#070f26;--panel:#0f1c42;--ink:#e8ecf7;--soft:#a9b3d1;--acc2:#3a0d24;--line:#22305c;--chip:#1a2954}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+sub,sup{font-size:.72em;line-height:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding:22px 0 18px}
+.hero h1{font-size:clamp(30px,6vw,50px);font-weight:800;line-height:1.05}
+.hero p{margin:8px 0 0;color:#c9d3ef;max-width:46ch}
+.hero svg{width:100%;height:auto;max-height:210px}
+.chs{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 16px}
+.chs button{background:#1b3370;border:2px solid transparent;color:#fff;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700}
+.chs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.chs button span{font-weight:400;opacity:.85}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 12px;min-height:48px;font-weight:700;color:var(--soft)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+main{padding:20px 0 48px}
+.lead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.lead h2{font-size:clamp(24px,4vw,34px)}
+.lead p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{font-size:19px;margin-bottom:10px}
+.f{padding:10px 0;border-top:1px solid var(--line)}
+.f:first-of-type{border-top:0;padding-top:0}
+.fn{font-size:14px;color:var(--soft);font-weight:500}
+.fx{font-size:18px;font-weight:700;margin:2px 0;overflow-wrap:anywhere}
+.fs{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;background:var(--acc2);color:var(--acc);border-radius:6px;padding:1px 7px;font-weight:700;margin-left:4px}
+details.d{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+details.d>summary{list-style:none;padding:14px 16px;font-weight:700;font-size:18px;display:flex;gap:10px;align-items:center;min-height:52px}
+details.d>summary::-webkit-details-marker{display:none}
+details.d>summary::before{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--chip);font-size:18px}
+details.d[open]>summary::before{content:"−";background:var(--acc);color:#fff}
+.dbody{padding:0 16px 16px}
+.dbody .goal{color:var(--soft);margin:0 0 10px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:6px 0;padding-left:4px}
+.js ol.steps li.hide{display:none}
+.res{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--acc2);font-weight:700}
+.js .res.hide{display:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{background:var(--chip);border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:700}
+.btn.p{background:var(--acc);color:#fff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+ul.pts{margin:0;padding-left:20px}ul.pts li{margin:7px 0}
+.mist li::marker{content:"✗  ";color:var(--acc)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filter button{background:var(--chip);border:0;border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;font-weight:700}
+.filter button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.qh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-bottom:8px}
+.qh b{color:var(--acc)}
+.q p{margin:6px 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 16px;margin:6px 0}
+.ansb{display:block;margin-top:10px;border-left:4px solid var(--acc);padding:8px 12px;background:var(--acc2);border-radius:0 10px 10px 0}
+.js .ansb{display:none}.js .q.open .ansb{display:block}
+.ansb .note{font-size:14px;color:var(--soft);margin-top:6px}
+.fc{max-width:620px;margin:0 auto}
+.card3{min-height:230px;display:grid;place-items:center;text-align:center;padding:24px;border-radius:18px;background:var(--panel);border:2px solid var(--line);cursor:pointer;width:100%}
+.card3 .side{font-size:13px;color:var(--soft);font-weight:700;margin-bottom:8px}
+.card3 .txt{font-size:21px;font-weight:700}
+.card3.back{border-color:var(--acc)}
+.score{display:flex;gap:16px;justify-content:center;color:var(--soft);font-size:15px;margin:12px 0}
+.bar{height:8px;background:var(--chip);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.small{font-size:14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:14px;color:var(--soft)}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero svg{max-height:150px}}
+@media(prefers-reduced-motion:no-preference){.card3{transition:border-color .2s}}
+html:not(.js) nav.tabs,html:not(.js) .chs,html:not(.js) .row,html:not(.js) .filter{display:none}
+.fb h2.chap{font-size:clamp(26px,5vw,38px);margin:34px 0 14px;padding-top:14px;border-top:4px solid var(--acc)}
+.fb section.part{margin-bottom:22px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1>Physics XII Quick Revision</h1>
+    <p>One look per chapter: formulas, derivations, key ideas and the board questions that keep coming back.</p>
+   </div>
+   <svg id="art" viewBox="0 0 420 210" role="img" aria-label="Field lines of an electric dipole"><path d="M150 105 C 170 -7, 250 -7, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 33, 250 33, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 65, 250 65, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 89, 250 89, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 121, 250 121, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 145, 250 145, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 177, 250 177, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 170 217, 250 217, 270 105" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/><path d="M150 105 C 90 75, 40 45, 10 10" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/><path d="M270 105 C 330 75, 380 45, 410 10" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/><path d="M150 105 C 90 135, 40 165, 10 200" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/><path d="M270 105 C 330 135, 380 165, 410 200" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/><circle cx="150" cy="105" r="22" fill="#e0115f"/><text x="150" y="114" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">+</text><circle cx="270" cy="105" r="22" fill="#ffffff"/><text x="270" y="114" text-anchor="middle" fill="#0b1f4b" font-size="30" font-weight="700">−</text></svg>
+  </div>
+  <div class="chs" id="chs"></div>
+ </div>
+</header>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<main class="wrap" id="main"><div class="fb"><p class="small">All chapters are shown below. Open this file in Chrome or Safari to use the tabs, step-by-step derivations and the self-test.</p><h2 class="chap" id="ch01">Chapter 1: Electric Charges and Fields</h2><section class="part"><div class="lead"><h2>Electric Charges and Fields: formula sheet</h2><p>20 formulas</p></div>
+  <div class="grid"><section class="card"><h3>Charge and Coulomb’s law</h3><div class="f"><div class="fn">Quantisation of charge</div><div class="fx">q = ne</div><div class="fs">n = integer, e = 1.6 × 10<sup>−19</sup> C</div></div><div class="f"><div class="fn">Coulomb’s law</div><div class="fx">F = (1/4πε<sub>0</sub>) q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup></div><div class="fs">k = 1/4πε<sub>0</sub> = 9 × 10<sup>9</sup> N m<sup>2</sup> C<sup>−2</sup>; ε<sub>0</sub> = 8.854 × 10<sup>−12</sup> C<sup>2</sup> N<sup>−1</sup> m<sup>−2</sup></div></div><div class="f"><div class="fn">Vector form (force on q<sub>2</sub> by q<sub>1</sub>)</div><div class="fx"><b>F</b><sub>21</sub> = (1/4πε<sub>0</sub>) (q<sub>1</sub>q<sub>2</sub>/r<sub>21</sub><sup>2</sup>) r̂<sub>21</sub></div><div class="fs">r̂<sub>21</sub> points from q<sub>1</sub> to q<sub>2</sub></div></div><div class="f"><div class="fn">Superposition</div><div class="fx"><b>F</b><sub>1</sub> = <b>F</b><sub>12</sub> + <b>F</b><sub>13</sub> + … + <b>F</b><sub>1n</sub></div><div class="fs">Add the forces as vectors</div></div><div class="f"><div class="fn">Force in a medium</div><div class="fx">F<sub>medium</sub> = F<sub>vacuum</sub>/K</div><div class="fs">K = ε/ε<sub>0</sub> = dielectric constant (relative permittivity)</div></div></section><section class="card"><h3>Electric field</h3><div class="f"><div class="fn">Definition</div><div class="fx"><b>E</b> = <b>F</b>/q<sub>0</sub></div><div class="fs">Unit N C<sup>−1</sup> (same as V m<sup>−1</sup>); q<sub>0</sub> = small test charge</div></div><div class="f"><div class="fn">Point charge</div><div class="fx"><b>E</b> = (1/4πε<sub>0</sub>) (q/r<sup>2</sup>) r̂</div><div class="fs">Outward for +q, inward for −q</div></div><div class="f"><div class="fn">Force and acceleration in a field</div><div class="fx"><b>F</b> = q<b>E</b>; a = qE/m</div><div class="fs">Electron accelerates opposite to <b>E</b></div></div><div class="f"><div class="fn">Charge densities</div><div class="fx">λ = Q/L, σ = Q/A, ρ = Q/V</div><div class="fs">Units C m<sup>−1</sup>, C m<sup>−2</sup>, C m<sup>−3</sup></div></div></section><section class="card"><h3>Electric dipole</h3><div class="f"><div class="fn">Dipole moment</div><div class="fx"><b>p</b> = q × 2<b>a</b></div><div class="fs">Direction from −q to +q; unit C m</div></div><div class="f"><div class="fn">Field on the axis (r ≫ a)</div><div class="fx"><b>E</b> = 2<b>p</b>/(4πε<sub>0</sub> r<sup>3</sup>)</div><div class="fs">Along <b>p</b>. Exact: 2pr/[4πε<sub>0</sub>(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>]</div></div><div class="f"><div class="fn">Field on the equatorial line (r ≫ a)</div><div class="fx"><b>E</b> = −<b>p</b>/(4πε<sub>0</sub> r<sup>3</sup>)</div><div class="fs">Opposite to <b>p</b>. Exact: −p/[4πε<sub>0</sub>(r<sup>2</sup> + a<sup>2</sup>)<sup>3/2</sup>]</div></div><div class="f"><div class="fn">Axis vs equator (same r ≫ a)</div><div class="fx">E<sub>axis</sub> = 2E<sub>equator</sub></div><div class="fs">Dipole field falls as 1/r<sup>3</sup>, point charge as 1/r<sup>2</sup></div></div><div class="f"><div class="fn">Torque in a uniform field</div><div class="fx"><b>τ</b> = <b>p</b> × <b>E</b>; τ = pE sin θ</div><div class="fs">Net force is zero; τ<sub>max</sub> = pE at θ = 90°</div></div></section><section class="card"><h3>Flux and Gauss’s law</h3><div class="f"><div class="fn">Electric flux</div><div class="fx">Δφ = <b>E</b>·Δ<b>S</b> = EΔS cos θ</div><div class="fs">Scalar; unit N m<sup>2</sup> C<sup>−1</sup>; θ = angle between <b>E</b> and the normal</div></div><div class="f"><div class="fn">Gauss’s law</div><div class="fx">φ = ∮<b>E</b>·d<b>S</b> = q<sub>enclosed</sub>/ε<sub>0</sub></div><div class="fs">Independent of the size and shape of the closed surface</div></div><div class="f"><div class="fn">Infinite line charge</div><div class="fx">E = λ/(2πε<sub>0</sub> r)</div><div class="fs">Radial; Gaussian surface: coaxial cylinder</div></div><div class="f"><div class="fn">Infinite plane sheet</div><div class="fx">E = σ/(2ε<sub>0</sub>)</div><div class="fs">Normal to the sheet, independent of distance</div></div><div class="f"><div class="fn">Two oppositely charged sheets (±σ)</div><div class="fx">E = σ/ε<sub>0</sub> between, 0 outside</div><div class="fs">The two σ/2ε<sub>0</sub> fields add between the sheets</div></div><div class="f"><div class="fn">Thin spherical shell (radius R)</div><div class="fx">r ≥ R: E = q/(4πε<sub>0</sub> r<sup>2</sup>) ; r < R: E = 0</div><div class="fs">Outside it acts as if all charge were at the centre; q = 4πR<sup>2</sup>σ</div></div></section></div></section><section class="part"><div class="lead"><h2>Electric Charges and Fields: derivations</h2><p>Open one, try the next line yourself, then tap Next step.</p></div>
+  <details class="d" data-i="0"><summary>Field on the axial line of a dipole</summary><div class="dbody"><p class="goal">Charges −q at A and +q at B, AB = 2a; point P on the axis at distance r from the centre O, on the side of +q.</p>
+  <ol class="steps"><li class="">Field at P due to −q (distance r + a): E<sub>−q</sub> = −q/[4πε<sub>0</sub>(r + a)<sup>2</sup>] p̂</li><li class="hide">Field at P due to +q (distance r − a): E<sub>+q</sub> = q/[4πε<sub>0</sub>(r − a)<sup>2</sup>] p̂</li><li class="hide">Add them: E = (q/4πε<sub>0</sub>) [1/(r − a)<sup>2</sup> − 1/(r + a)<sup>2</sup>] p̂</li><li class="hide">Simplify the bracket: 4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>, so E = (q/4πε<sub>0</sub>) · 4ar/(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup> p̂</li><li class="hide">Use p = q(2a): E = 2pr/[4πε<sub>0</sub>(r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup>] p̂</li><li class="hide">For r ≫ a, (r<sup>2</sup> − a<sup>2</sup>)<sup>2</sup> ≈ r<sup>4</sup></li></ol>
+  <div class="res hide">Result: <b>E</b> = 2<b>p</b>/(4πε<sub>0</sub> r<sup>3</sup>), along the dipole moment</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="1"><summary>Field on the equatorial line of a dipole</summary><div class="dbody"><p class="goal">Point P on the perpendicular bisector, at distance r from O; each charge is √(r<sup>2</sup> + a<sup>2</sup>) from P.</p>
+  <ol class="steps"><li class="">Magnitudes are equal: E<sub>+q</sub> = E<sub>−q</sub> = q/[4πε<sub>0</sub>(r<sup>2</sup> + a<sup>2</sup>)]</li><li class="hide">Directions: E<sub>+q</sub> points away from +q, E<sub>−q</sub> points towards −q</li><li class="hide">Components perpendicular to the dipole axis are equal and opposite, so they cancel</li><li class="hide">Components along the axis add, both pointing from +q towards −q (opposite to <b>p</b>): E = 2E<sub>+q</sub> cos θ</li><li class="hide">cos θ = a/√(r<sup>2</sup> + a<sup>2</sup>), so E = 2qa/[4πε<sub>0</sub>(r<sup>2</sup> + a<sup>2</sup>)<sup>3/2</sup>]</li><li class="hide">Write 2qa = p and attach the direction: <b>E</b> = −<b>p</b>/[4πε<sub>0</sub>(r<sup>2</sup> + a<sup>2</sup>)<sup>3/2</sup>]</li><li class="hide">For r ≫ a, (r<sup>2</sup> + a<sup>2</sup>)<sup>3/2</sup> ≈ r<sup>3</sup></li></ol>
+  <div class="res hide">Result: <b>E</b> = −<b>p</b>/(4πε<sub>0</sub> r<sup>3</sup>), opposite to the dipole moment</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="2"><summary>Torque on a dipole in a uniform field</summary><div class="dbody"><p class="goal">Dipole of moment <b>p</b> making angle θ with a uniform field <b>E</b>.</p>
+  <ol class="steps"><li class="">Force on +q is q<b>E</b>; force on −q is −q<b>E</b></li><li class="hide">Net force = q<b>E</b> − q<b>E</b> = 0, so the dipole does not translate</li><li class="hide">The two forces act at different points, so they form a couple</li><li class="hide">Perpendicular distance between the lines of the two forces = 2a sin θ</li><li class="hide">Torque magnitude = force × arm = qE × 2a sin θ = pE sin θ</li><li class="hide">The torque tends to turn <b>p</b> along <b>E</b></li></ol>
+  <div class="res hide">Result: <b>τ</b> = <b>p</b> × <b>E</b>, τ = pE sin θ</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="3"><summary>Field of an infinitely long straight charged wire (Gauss’s law)</summary><div class="dbody"><p class="goal">Wire with linear charge density λ; find E at distance r.</p>
+  <ol class="steps"><li class="">By symmetry E is radial and has the same magnitude at all points at distance r</li><li class="hide">Choose a coaxial cylindrical Gaussian surface of radius r and length l</li><li class="hide">Flat end faces: <b>E</b> is parallel to the faces, so flux through them is zero</li><li class="hide">Curved surface: <b>E</b> is along the normal everywhere, so flux = E × 2πrl</li><li class="hide">Charge enclosed = λl</li><li class="hide">Gauss’s law: E × 2πrl = λl/ε<sub>0</sub></li></ol>
+  <div class="res hide">Result: <b>E</b> = λ/(2πε<sub>0</sub> r) n̂ (n̂ = radial unit vector; outward for λ > 0)</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="4"><summary>Field of a uniformly charged infinite plane sheet</summary><div class="dbody"><p class="goal">Sheet with surface charge density σ.</p>
+  <ol class="steps"><li class="">By symmetry <b>E</b> is normal to the sheet, pointing away on both sides (σ > 0)</li><li class="hide">Choose a cylinder of cross-section A that passes through the sheet, its ends parallel to the sheet</li><li class="hide">Curved surface: <b>E</b> is parallel to it, so no flux</li><li class="hide">Each flat end gives flux EA, so total flux = 2EA</li><li class="hide">Charge enclosed = σA</li><li class="hide">Gauss’s law: 2EA = σA/ε<sub>0</sub></li></ol>
+  <div class="res hide">Result: <b>E</b> = σ/(2ε<sub>0</sub>) n̂, the same at every distance from the sheet</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="5"><summary>Field of a uniformly charged thin spherical shell</summary><div class="dbody"><p class="goal">Shell of radius R, charge q = 4πR<sup>2</sup>σ; find E outside and inside.</p>
+  <ol class="steps"><li class="">By symmetry <b>E</b> is radial and depends only on r</li><li class="hide">Outside (r > R): take a concentric spherical Gaussian surface of radius r</li><li class="hide">Flux = E × 4πr<sup>2</sup> and charge enclosed = q</li><li class="hide">So E × 4πr<sup>2</sup> = q/ε<sub>0</sub>, giving E = q/(4πε<sub>0</sub> r<sup>2</sup>) — as if q were at the centre</li><li class="hide">In terms of σ: E = σR<sup>2</sup>/(ε<sub>0</sub> r<sup>2</sup>)</li><li class="hide">Inside (r < R): a Gaussian sphere of radius r encloses no charge</li><li class="hide">So E × 4πr<sup>2</sup> = 0, giving E = 0</li></ol>
+  <div class="res hide">Result: Outside: E = q/(4πε<sub>0</sub> r<sup>2</sup>) r̂ ; Inside: E = 0</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details></section><section class="part"><div class="lead"><h2>Electric Charges and Fields: key ideas</h2><p>Read once before the paper.</p></div>
+  <div class="two"><section class="card"><h3>Key concepts</h3><ul class="pts"><li>Charge is quantised (q = ne), conserved, and adds like a scalar (algebraic sum).</li><li>Coulomb’s law is for point charges; the force acts along the line joining them, and forces add by superposition.</li><li>Field lines start on positive charges and end on negative charges (or at infinity), never cross, and never form closed loops in electrostatics.</li><li>Closer field lines mean a stronger field; a uniform field has parallel, equally spaced lines.</li><li>Dipole field falls as 1/r<sup>3</sup>; a point charge field falls as 1/r<sup>2</sup>.</li><li>In a uniform field a dipole feels zero net force but a torque; in a non-uniform field it also feels a net force.</li><li>Total flux through a closed surface depends only on the charge enclosed, not on the size or shape of the surface or where the charge sits inside it.</li><li>Gauss’s law is always true, but it gives E easily only when symmetry (line, plane, sphere) makes E constant over the surface.</li></ul></section>
+  <section class="card"><h3>Common mistakes</h3><ul class="pts mist"><li>Taking <b>p</b> from + to −. It points from −q to +q.</li><li>Forgetting that the equatorial field points opposite to <b>p</b>.</li><li>Writing σ/ε<sub>0</sub> for a single sheet. A single sheet gives σ/2ε<sub>0</sub>.</li><li>Thinking E = 0 on a Gaussian surface when the enclosed charge is zero. Only the total flux is zero.</li><li>Forgetting that E in Gauss’s law is due to all charges, inside and outside the surface.</li><li>Not converting μC to 10<sup>−6</sup> C and cm to m before using k = 9 × 10<sup>9</sup>.</li><li>Calling flux a vector. Flux is a scalar.</li></ul></section></div></section><section class="part"><div class="lead"><h2>Electric Charges and Fields: board questions</h2><p>8 CBSE board PYQs · tap a question for the marking-scheme answer</p></div>
+  <div class="filter"><button data-qf="All" aria-pressed="true">All</button><button data-qf="Coulomb’s law" aria-pressed="false">Coulomb’s law</button><button data-qf="Superposition" aria-pressed="false">Superposition</button><button data-qf="Flux and Gauss’s law" aria-pressed="false">Flux and Gauss’s law</button><button data-qf="Gauss’s law: line charge" aria-pressed="false">Gauss’s law: line charge</button><button data-qf="Gauss’s law: sphere" aria-pressed="false">Gauss’s law: sphere</button><button data-qf="Electric dipole" aria-pressed="false">Electric dipole</button></div>
+  <article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Coulomb’s law</b><span>CBSE Board 2025 (compartment), 55/S/2, Q22 · 3 marks</span></div>
+  
+  <p>Write Coulomb’s law in vector form. Two point charges q<sub>1</sub> = 10 μC and q<sub>2</sub> = 20 μC are located at points (0, 0) and (3 cm, 4 cm) in x-y plane respectively. Find (i) the magnitude of the force exerted on q<sub>2</sub> by q<sub>1</sub>, and (ii) the angle that the force makes with the x-axis.</p>
+  <div class="ansb"><p><b>Answer:</b> (i) 720 N (ii) θ = tan<sup>−1</sup>(4/3) ≈ 53°</p><p>Vector form: <b>F</b><sub>21</sub> = (1/4πε<sub>0</sub>)(q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>) r̂<sub>21</sub> (½).</p><p>F = (1/4πε<sub>0</sub>) q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup> (½) = 9 × 10<sup>9</sup> × 10 × 10<sup>−6</sup> × 20 × 10<sup>−6</sup>/(5 × 5 × 10<sup>−4</sup>) (½) = 720 N (½).</p><p>(ii) tan θ = 4/3, θ = tan<sup>−1</sup>(4/3) (1).</p><p class="note">Note: μ restored (the text copy prints "mC"). The vector-form line is an image in the scheme text; the formula shown is the standard one.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Superposition</b><span>CBSE Board 2024 (compartment), 55/S/1, Q21(b) · 2 marks</span></div>
+  
+  <p>Two point charges of 3 μC and 4 μC are kept in air at (0·3 m, 0) and (0, 0.3 m) in x-y plane. Find the magnitude and direction of the net electric field produced at the origin (0, 0).</p>
+  <div class="ansb"><p><b>Answer:</b> 5 × 10<sup>5</sup> N/C, at tan<sup>−1</sup>(4/3) to the x-axis, in the third quadrant</p><p>E<sub>1</sub> = kq<sub>1</sub>/r<sub>1</sub><sup>2</sup> = 9 × 10<sup>9</sup> × 3 × 10<sup>−6</sup>/(0.3)<sup>2</sup> = 3 × 10<sup>5</sup> N/C along −î (½).</p><p>E<sub>2</sub> = 4 × 10<sup>5</sup> N/C along −ĵ (½).</p><p>E = √(E<sub>1</sub><sup>2</sup> + E<sub>2</sub><sup>2</sup>) = 5 × 10<sup>5</sup> N/C (½).</p><p>tan θ = 4/3, θ = tan<sup>−1</sup>(4/3), inclined to the x-axis in the III quadrant (½).</p><p class="note">Note: This is the OR half of the question; θ ≈ 53° is measured below the −x axis.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Flux and Gauss’s law</b><span>CBSE Board 2023 (compartment), 55/C/1, Q22 · 2 marks</span></div>
+  
+  <p>The inward and the outward electric flux through a Gaussian surface are 2φ and φ respectively.</p><p>(a) What is the net charge enclosed by the surface ?</p><p>(b) If the net outward flux through the surface were zero, can it be concluded that there were no charges inside the surface ? Justify your answer.</p>
+  <div class="ansb"><p><b>Answer:</b> (a) −φε<sub>0</sub> (b) No</p><p>(a) Net outward flux = −2φ + φ = −φ (½); charge enclosed = −φε<sub>0</sub> (½).</p><p>(b) No (½). There may be charges (positive and negative) with net charge zero (½).</p><p class="note">Note: The symbol φ is lost in the text copy and restored here.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Flux and Gauss’s law</b><span>CBSE Board 2025 (compartment), 55/S/1, Q22 · 3 marks</span></div>
+  
+  <p>Define electric flux. Is it a scalar or a vector quantity ? A point charge q is kept at a distance of d/2 directly above the centre of a square of side d. Use Gauss’ law to obtain the expression for the electric flux through the square. If the point charge is now moved to a point at a distance ‘d’ from the centre of the square and the side of the square is doubled, explain how the electric flux through the square will be affected.</p>
+  <div class="ansb"><p><b>Answer:</b> Scalar; φ = q/(6ε<sub>0</sub>); unchanged</p><p>Definition: number of field lines crossing a surface normal to it, φ = ∮<b>E</b>·d<b>S</b> (½). Scalar (½).</p><p>Imagine a cube of side d with q at its centre; total flux = q/ε<sub>0</sub> (½). The square is one face: φ = q/6ε<sub>0</sub> (½).</p><p>Flux remains unchanged: it depends only on the charge enclosed, not on the size of the Gaussian surface (1).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Gauss’s law: line charge</b><span>CBSE Board 2023, 55/3/2, Q4 · 1 mark</span></div>
+  
+  <p>An infinitely long uniformly charged wire produces an electric field of 18 × 10<sup>4</sup> N C<sup>−1</sup> at a distance of 1·0 cm. The linear charge density on the wire is :</p><div class="opts"><span>(a) 1·12 × 10<sup>−14</sup> C m<sup>−1</sup></span><span>(b) 3·08 × 10<sup>−15</sup> C m<sup>−1</sup></span><span>(c) 1·0 × 10<sup>−9</sup> C m<sup>−1</sup></span><span>(d) 1·0 × 10<sup>−7</sup> C m<sup>−1</sup></span></div>
+  <div class="ansb"><p><b>Answer:</b> (d) 1·0 × 10<sup>−7</sup> C m<sup>−1</sup></p><p>Scheme gives the option. Working: λ = 2πε<sub>0</sub> r E = (0.01 × 18 × 10<sup>4</sup>)/(2 × 9 × 10<sup>9</sup>) = 1 × 10<sup>−7</sup> C/m.</p><p class="note">Note: Minus signs on the option exponents are lost in the text copy and restored here.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Gauss’s law: sphere</b><span>CBSE Board 2024, 55/1/2, Q2 · 1 mark</span></div>
+  
+  <p>A charged sphere of radius r has surface charge density σ. The electric field on its surface is E. If the radius of the sphere is doubled, keeping charge density the same, the ratio of the electric field on the old sphere to that on the new sphere will be :</p><div class="opts"><span>(A) 1</span><span>(B) 1/2</span><span>(C) 1/4</span><span>(D) 4</span></div>
+  <div class="ansb"><p><b>Answer:</b> (A) 1</p><p>Scheme gives the option. Working: at the surface E = σ/ε<sub>0</sub>, which does not depend on r.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Electric dipole</b><span>CBSE Board 2024 (compartment), 55/S/1, Q29(ii) · 1 mark</span></div>
+  
+  <p>E<sub>1</sub> and E<sub>2</sub> are magnitudes of electric field due to a dipole, consisting of charges –q and +q separated by distance 2a, at points r (>> a) (1) on its axis, and (2) on equatorial plane, respectively. Then (E<sub>1</sub>/E<sub>2</sub>) is :</p><div class="opts"><span>(A) 1/4</span><span>(B) 1/2</span><span>(C) 2</span><span>(D) 4</span></div>
+  <div class="ansb"><p><b>Answer:</b> (C) 2</p><p>Scheme gives the option. Working: E<sub>axis</sub> = 2p/4πε<sub>0</sub>r<sup>3</sup>, E<sub>eq</sub> = p/4πε<sub>0</sub>r<sup>3</sup>.</p><p class="note">Note: Part of a case study; this part stands alone.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Electric dipole</b><span>CBSE Board 2024 (compartment), 55/S/1, Q29(iii) · 1 mark</span></div>
+  
+  <p>An electric dipole of dipole moment 5.0 × 10<sup>−8</sup> Cm is placed in a region where an electric field of magnitude 1.0 × 10<sup>3</sup> N/C acts at a given instant. At that instant the electric field <b>E</b> is inclined at an angle of 30° to dipole moment <b>P</b>. The magnitude of torque acting on the dipole, at that instant is :</p><div class="opts"><span>(A) 2.5 × 10<sup>−5</sup> Nm</span><span>(B) 5.0 × 10<sup>−5</sup> Nm</span><span>(C) 1.0 × 10<sup>−4</sup> Nm</span><span>(D) 2.0 × 10<sup>−6</sup> Nm</span></div>
+  <div class="ansb"><p><b>Answer:</b> (A) 2.5 × 10<sup>−5</sup> Nm</p><p>Scheme gives the option. Working: τ = pE sin 30° = 5 × 10<sup>−8</sup> × 10<sup>3</sup> × ½.</p><p class="note">Note: Part of the same case study as the question above.</p></div></article></section><h2 class="chap" id="ch02">Chapter 2: Electrostatic Potential and Capacitance</h2><section class="part"><div class="lead"><h2>Electrostatic Potential and Capacitance: formula sheet</h2><p>26 formulas</p></div>
+  <div class="grid"><section class="card"><h3>Potential</h3><div class="f"><div class="fn">Potential (definition)</div><div class="fx">V = W/q</div><div class="fs">Work by an external agent to bring a unit positive charge from infinity; unit volt = J C<sup>−1</sup></div></div><div class="f"><div class="fn">Point charge</div><div class="fx">V = q/(4πε<sub>0</sub> r)</div><div class="fs">Scalar; sign of q included</div></div><div class="f"><div class="fn">System of charges</div><div class="fx">V = (1/4πε<sub>0</sub>) Σ q<sub>i</sub>/r<sub>i</sub></div><div class="fs">Add algebraically</div></div><div class="f"><div class="fn">Dipole (r ≫ a)</div><div class="fx">V = p cos θ/(4πε<sub>0</sub> r<sup>2</sup>) = <b>p</b>·r̂/(4πε<sub>0</sub> r<sup>2</sup>)</div><div class="fs">Axis: ±p/4πε<sub>0</sub>r<sup>2</sup>; equatorial plane: V = 0</div></div><div class="f"><div class="fn">Charged spherical shell / conducting sphere</div><div class="fx">r ≥ R: V = q/(4πε<sub>0</sub> r); r ≤ R: V = q/(4πε<sub>0</sub> R)</div><div class="fs">Constant inside, although E = 0 there</div></div><div class="f"><div class="fn">Work on a charge</div><div class="fx">W<sub>A→B</sub> = q(V<sub>B</sub> − V<sub>A</sub>)</div><div class="fs">Work by external agent with no change in KE; path independent</div></div><div class="f"><div class="fn">Field and potential</div><div class="fx">E = −dV/dr ; uniform field: V = Ed</div><div class="fs">E points in the direction of steepest fall of V; unit V m<sup>−1</sup></div></div></section><section class="card"><h3>Potential energy</h3><div class="f"><div class="fn">Two charges</div><div class="fx">U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub> r<sub>12</sub>)</div><div class="fs">Use signs: negative for unlike charges</div></div><div class="f"><div class="fn">Three charges</div><div class="fx">U = (1/4πε<sub>0</sub>)[q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub> + q<sub>1</sub>q<sub>3</sub>/r<sub>13</sub> + q<sub>2</sub>q<sub>3</sub>/r<sub>23</sub>]</div><div class="fs">One term per pair</div></div><div class="f"><div class="fn">Charge in an external potential</div><div class="fx">U = qV(<b>r</b>)</div></div><div class="f"><div class="fn">Two charges in an external field</div><div class="fx">U = q<sub>1</sub>V(r<sub>1</sub>) + q<sub>2</sub>V(r<sub>2</sub>) + q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub> r<sub>12</sub>)</div></div><div class="f"><div class="fn">Dipole in a uniform field</div><div class="fx">U = −pE cos θ = −<b>p</b>·<b>E</b></div><div class="fs">Minimum (stable) at θ = 0°, maximum at 180°</div></div><div class="f"><div class="fn">Work to rotate a dipole θ<sub>1</sub> → θ<sub>2</sub></div><div class="fx">W = pE(cos θ<sub>1</sub> − cos θ<sub>2</sub>)</div><div class="fs">90° → 180° gives W = pE</div></div></section><section class="card"><h3>Conductors</h3><div class="f"><div class="fn">Inside a conductor</div><div class="fx">E = 0 ; V = constant</div><div class="fs">Excess charge sits only on the outer surface</div></div><div class="f"><div class="fn">Just outside the surface</div><div class="fx"><b>E</b> = (σ/ε<sub>0</sub>) n̂</div><div class="fs">Field is normal to the surface</div></div></section><section class="card"><h3>Capacitors</h3><div class="f"><div class="fn">Capacitance</div><div class="fx">C = Q/V</div><div class="fs">Unit farad (F); depends only on geometry and medium</div></div><div class="f"><div class="fn">Parallel-plate capacitor</div><div class="fx">C = ε<sub>0</sub>A/d</div><div class="fs">Field between plates E = σ/ε<sub>0</sub> = Q/ε<sub>0</sub>A</div></div><div class="f"><div class="fn">Dielectric filling the gap</div><div class="fx">C = Kε<sub>0</sub>A/d = KC<sub>0</sub></div><div class="fs">Field inside the dielectric E = E<sub>0</sub>/K</div></div><div class="f"><div class="fn">Slab of thickness t between plates</div><div class="fx">C = ε<sub>0</sub>A/[d − t + t/K]</div><div class="fs">Metal slab (K → ∞): C = ε<sub>0</sub>A/(d − t)</div></div><div class="f"><div class="fn">Series</div><div class="fx">1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …</div><div class="fs">Same Q on each; C is less than the smallest</div></div><div class="f"><div class="fn">Parallel</div><div class="fx">C = C<sub>1</sub> + C<sub>2</sub> + …</div><div class="fs">Same V across each</div></div><div class="f"><div class="fn">Energy stored</div><div class="fx">U = Q<sup>2</sup>/2C = ½CV<sup>2</sup> = ½QV</div><div class="fs">Stored in the electric field</div></div><div class="f"><div class="fn">Energy density</div><div class="fx">u = ½ε<sub>0</sub>E<sup>2</sup></div><div class="fs">Energy per unit volume, J m<sup>−3</sup></div></div><div class="f"><div class="fn">Charge sharing (connecting two capacitors)</div><div class="fx">V<sub>common</sub> = (C<sub>1</sub>V<sub>1</sub> + C<sub>2</sub>V<sub>2</sub>)/(C<sub>1</sub> + C<sub>2</sub>)</div><div class="fs">Total charge is conserved; some energy is lost as heat</div></div><div class="f"><div class="fn">Dielectric inserted, battery removed</div><div class="fx">Q same; C → KC; V → V/K; U → U/K</div></div><div class="f"><div class="fn">Dielectric inserted, battery connected</div><div class="fx">V same; C → KC; Q → KQ; U → KU</div></div></section></div></section><section class="part"><div class="lead"><h2>Electrostatic Potential and Capacitance: derivations</h2><p>Open one, try the next line yourself, then tap Next step.</p></div>
+  <details class="d" data-i="0"><summary>Potential due to a point charge</summary><div class="dbody"><p class="goal">Charge Q at the origin; find V at distance r.</p>
+  <ol class="steps"><li class="">V(r) = work done by an external force in bringing a unit positive charge from infinity to r, slowly</li><li class="hide">At distance r′ the electric force on the unit charge is Q/(4πε<sub>0</sub> r′<sup>2</sup>) outward; the external force is equal and opposite</li><li class="hide">Work over a small step: dW = −[Q/(4πε<sub>0</sub> r′<sup>2</sup>)] dr′</li><li class="hide">Integrate from ∞ to r: W = −∫<sub>∞</sub><sup>r</sup> Q dr′/(4πε<sub>0</sub> r′<sup>2</sup>) = Q/(4πε<sub>0</sub> r)</li><li class="hide">The result holds for either sign of Q</li></ol>
+  <div class="res hide">Result: V = Q/(4πε<sub>0</sub> r)</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="1"><summary>Potential due to an electric dipole</summary><div class="dbody"><p class="goal">Dipole of moment p = 2aq; point P at distance r from the centre, at angle θ with the axis.</p>
+  <ol class="steps"><li class="">V = (1/4πε<sub>0</sub>)(q/r<sub>1</sub> − q/r<sub>2</sub>), where r<sub>1</sub>, r<sub>2</sub> are distances from +q and −q</li><li class="hide">Geometry: r<sub>1</sub><sup>2</sup> = r<sup>2</sup> + a<sup>2</sup> − 2ar cos θ and r<sub>2</sub><sup>2</sup> = r<sup>2</sup> + a<sup>2</sup> + 2ar cos θ</li><li class="hide">For r ≫ a, keep only first-order terms in a/r: 1/r<sub>1</sub> ≈ (1/r)(1 + a cos θ/r), 1/r<sub>2</sub> ≈ (1/r)(1 − a cos θ/r)</li><li class="hide">Subtract: q/r<sub>1</sub> − q/r<sub>2</sub> = 2qa cos θ/r<sup>2</sup></li><li class="hide">Put 2qa = p: V = p cos θ/(4πε<sub>0</sub> r<sup>2</sup>)</li><li class="hide">On the axis (θ = 0°, 180°): V = ±p/(4πε<sub>0</sub> r<sup>2</sup>); on the equatorial plane (θ = 90°): V = 0</li></ol>
+  <div class="res hide">Result: V = <b>p</b>·r̂/(4πε<sub>0</sub> r<sup>2</sup>), falls as 1/r<sup>2</sup></div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="2"><summary>Relation between field and potential</summary><div class="dbody"><p class="goal">Two close equipotential surfaces A (potential V + δV) and B (potential V), a normal distance δl apart.</p>
+  <ol class="steps"><li class="">Field <b>E</b> is normal to the equipotentials, from the higher to the lower potential</li><li class="hide">Move a unit positive charge from B to A along the normal, against the field</li><li class="hide">Work done = |E| δl</li><li class="hide">This work equals the potential difference: |E| δl = V<sub>A</sub> − V<sub>B</sub> = δV</li><li class="hide">Since the field points towards decreasing potential, E = −δV/δl</li></ol>
+  <div class="res hide">Result: E = −dV/dl: E points where V falls fastest, and |E| = |ΔV|/Δl along the normal</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="3"><summary>Potential energy of a system of charges</summary><div class="dbody"><p class="goal">Assemble q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub> one by one from infinity.</p>
+  <ol class="steps"><li class="">Bring q<sub>1</sub> first: there is no field yet, so no work is done</li><li class="hide">Bring q<sub>2</sub> to distance r<sub>12</sub>: work = q<sub>2</sub> × (potential of q<sub>1</sub>) = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub> r<sub>12</sub>)</li><li class="hide">For two charges this work is stored as U = q<sub>1</sub>q<sub>2</sub>/(4πε<sub>0</sub> r<sub>12</sub>)</li><li class="hide">Bring q<sub>3</sub>: work = q<sub>3</sub>[q<sub>1</sub>/(4πε<sub>0</sub> r<sub>13</sub>) + q<sub>2</sub>/(4πε<sub>0</sub> r<sub>23</sub>)]</li><li class="hide">Add all the work; the order of assembly does not matter because the force is conservative</li></ol>
+  <div class="res hide">Result: U = (1/4πε<sub>0</sub>)[q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub> + q<sub>1</sub>q<sub>3</sub>/r<sub>13</sub> + q<sub>2</sub>q<sub>3</sub>/r<sub>23</sub>]</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="4"><summary>Potential energy of a dipole in a uniform field</summary><div class="dbody"><p class="goal">Dipole <b>p</b> in uniform <b>E</b> at angle θ.</p>
+  <ol class="steps"><li class="">The field exerts a torque τ = pE sin θ</li><li class="hide">An external torque, equal and opposite, turns the dipole slowly from θ<sub>0</sub> to θ<sub>1</sub></li><li class="hide">Work done = ∫<sub>θ<sub>0</sub></sub><sup>θ<sub>1</sub></sup> pE sin θ dθ = pE(cos θ<sub>0</sub> − cos θ<sub>1</sub>)</li><li class="hide">This work is stored as potential energy: U(θ<sub>1</sub>) − U(θ<sub>0</sub>) = pE(cos θ<sub>0</sub> − cos θ<sub>1</sub>)</li><li class="hide">Choose U = 0 at θ<sub>0</sub> = 90°</li></ol>
+  <div class="res hide">Result: U(θ) = −pE cos θ = −<b>p</b>·<b>E</b></div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="5"><summary>Capacitance of a parallel-plate capacitor</summary><div class="dbody"><p class="goal">Plates of area A, separation d (small compared with the plate size), charges ±Q.</p>
+  <ol class="steps"><li class="">Surface charge density on each plate: σ = Q/A</li><li class="hide">Each plate acts like an infinite sheet giving σ/2ε<sub>0</sub></li><li class="hide">Between the plates the two fields add: E = σ/ε<sub>0</sub>; outside they cancel: E = 0</li><li class="hide">Potential difference: V = Ed = σd/ε<sub>0</sub> = Qd/(ε<sub>0</sub>A)</li><li class="hide">C = Q/V</li></ol>
+  <div class="res hide">Result: C = ε<sub>0</sub>A/d</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="6"><summary>Capacitance with a dielectric between the plates</summary><div class="dbody"><p class="goal">Dielectric of constant K fills the gap; plates carry ±σ.</p>
+  <ol class="steps"><li class="">The field polarises the dielectric; induced charges −σ<sub>p</sub> and +σ<sub>p</sub> appear on its faces next to the +σ and −σ plates</li><li class="hide">Net field in the dielectric: E = (σ − σ<sub>p</sub>)/ε<sub>0</sub></li><li class="hide">V = Ed = (σ − σ<sub>p</sub>)d/ε<sub>0</sub></li><li class="hide">For a linear dielectric σ − σ<sub>p</sub> = σ/K, so V = σd/(Kε<sub>0</sub>) = Qd/(AKε<sub>0</sub>)</li><li class="hide">C = Q/V</li></ol>
+  <div class="res hide">Result: C = Kε<sub>0</sub>A/d = KC<sub>0</sub></div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="7"><summary>Capacitors in series and in parallel</summary><div class="dbody"><p class="goal">Combine C<sub>1</sub>, C<sub>2</sub>, … into one equivalent C.</p>
+  <ol class="steps"><li class="">Series: the same charge Q sits on every capacitor</li><li class="hide">Voltages add: V = V<sub>1</sub> + V<sub>2</sub> + … = Q/C<sub>1</sub> + Q/C<sub>2</sub> + …</li><li class="hide">With V = Q/C: 1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …</li><li class="hide">Parallel: the same V is across every capacitor</li><li class="hide">Charges add: Q = Q<sub>1</sub> + Q<sub>2</sub> + … = C<sub>1</sub>V + C<sub>2</sub>V + …</li><li class="hide">With Q = CV: C = C<sub>1</sub> + C<sub>2</sub> + …</li></ol>
+  <div class="res hide">Result: Series: 1/C = Σ 1/C<sub>i</sub> ; Parallel: C = Σ C<sub>i</sub></div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="8"><summary>Energy stored in a capacitor and energy density</summary><div class="dbody"><p class="goal">Charge the capacitor from 0 to Q in small steps.</p>
+  <ol class="steps"><li class="">When the charge is Q′, the potential difference is V′ = Q′/C</li><li class="hide">Work to move a further dQ′ from one plate to the other: dW = V′ dQ′ = (Q′/C) dQ′</li><li class="hide">Total work: W = ∫<sub>0</sub><sup>Q</sup> (Q′/C) dQ′ = Q<sup>2</sup>/2C</li><li class="hide">Using Q = CV: U = Q<sup>2</sup>/2C = ½CV<sup>2</sup> = ½QV</li><li class="hide">For a parallel-plate capacitor: U = ½(ε<sub>0</sub>A/d)(Ed)<sup>2</sup> = ½ε<sub>0</sub>E<sup>2</sup> × (Ad)</li><li class="hide">Ad is the volume between the plates</li></ol>
+  <div class="res hide">Result: U = ½CV<sup>2</sup> ; energy density u = ½ε<sub>0</sub>E<sup>2</sup></div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details></section><section class="part"><div class="lead"><h2>Electrostatic Potential and Capacitance: key ideas</h2><p>Read once before the paper.</p></div>
+  <div class="two"><section class="card"><h3>Key concepts</h3><ul class="pts"><li>Potential is a scalar; the work done by the electrostatic force does not depend on the path, so work around any closed path is zero.</li><li>Equipotential surfaces: no work is done moving a charge along them; E is always normal to them; they never intersect; they are closer where the field is stronger.</li><li>Point charge: equipotentials are concentric spheres. Uniform field: planes perpendicular to E. Far from any group of charges with net charge ≠ 0: nearly spheres.</li><li>Inside a conductor in electrostatics: E = 0, V is constant, excess charge sits on the surface, and E just outside is normal to the surface.</li><li>A cavity inside a conductor has zero field even if the conductor is in an outside field (electrostatic shielding).</li><li>A dielectric gets polarised and reduces the field inside it by K, so capacitance rises by K.</li><li>Capacitance depends only on geometry and the medium, not on Q or V.</li><li>When two charged conductors (or capacitors) are joined, charge flows until their potentials are equal; total charge is conserved but energy is lost.</li></ul></section>
+  <section class="card"><h3>Common mistakes</h3><ul class="pts mist"><li>Adding potentials as vectors. Potential is a scalar: add with signs.</li><li>Thinking V = 0 means E = 0. On a dipole’s equatorial plane V = 0 but E ≠ 0; inside a charged shell E = 0 but V ≠ 0.</li><li>Getting the dipole energy sign wrong: U = −pE cos θ, lowest at θ = 0°.</li><li>Saying a capacitor’s total charge is Q. Q is the charge on one plate; the net charge is zero.</li><li>Mixing up the two cases: battery removed keeps Q fixed; battery connected keeps V fixed.</li><li>In series, taking the voltage as equal. In series the charge is equal; in parallel the voltage is equal.</li><li>Forgetting that a metal sheet between plates increases C, while moving the plates apart decreases C.</li></ul></section></div></section><section class="part"><div class="lead"><h2>Electrostatic Potential and Capacitance: board questions</h2><p>8 CBSE board PYQs · tap a question for the marking-scheme answer</p></div>
+  <div class="filter"><button data-qf="All" aria-pressed="true">All</button><button data-qf="Equipotential surfaces" aria-pressed="false">Equipotential surfaces</button><button data-qf="Potential and work" aria-pressed="false">Potential and work</button><button data-qf="Conductors" aria-pressed="false">Conductors</button><button data-qf="Potential energy of charges" aria-pressed="false">Potential energy of charges</button><button data-qf="Capacitor: battery removed" aria-pressed="false">Capacitor: battery removed</button><button data-qf="Dipole potential energy" aria-pressed="false">Dipole potential energy</button><button data-qf="Capacitor with dielectric" aria-pressed="false">Capacitor with dielectric</button><button data-qf="Energy and combination" aria-pressed="false">Energy and combination</button></div>
+  <article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Equipotential surfaces</b><span>CBSE Board 2024, 55/3/1, Q1 · 1 mark</span></div>
+  
+  <p>Consider a group of charges q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub> … q<sub>n</sub> such that Σq ≠ 0. Then equipotentials at a large distance, due to this group are approximately :</p><div class="opts"><span>(A) Plane</span><span>(B) Spherical surface</span><span>(C) Paraboloidal surface</span><span>(D) Ellipsoidal surface</span></div>
+  <div class="ansb"><p><b>Answer:</b> (B) Spherical surface</p><p>Scheme gives the option. From far away the group looks like a single point charge Σq.</p><p class="note">Note: Part of the stem (“… q<sub>n</sub> such that Σq ≠”) is lost in the text copy and restored here.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Potential and work</b><span>CBSE Board 2024, 55/3/1, Q2 · 1 mark</span></div>
+  
+  <p>A proton is taken from point P<sub>1</sub> to point P<sub>2</sub>, both located in an electric field. The potentials at points P<sub>1</sub> and P<sub>2</sub> are −5 V and +5 V respectively. Assuming that kinetic energies of the proton at points P<sub>1</sub> and P<sub>2</sub> are zero, the work done on the proton is :</p><div class="opts"><span>(A) −1·6 × 10<sup>−18</sup> J</span><span>(B) 1·6 × 10<sup>−18</sup> J</span><span>(C) Zero</span><span>(D) 0·8 × 10<sup>−18</sup> J</span></div>
+  <div class="ansb"><p><b>Answer:</b> (B) 1·6 × 10<sup>−18</sup> J</p><p>Scheme gives the option. Working: W = e(V<sub>2</sub> − V<sub>1</sub>) = 1.6 × 10<sup>−19</sup> × 10 J.</p><p class="note">Note: Minus signs are lost in the text copy; they are restored to match the scheme’s answer (B).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Conductors</b><span>CBSE Board 2024 (compartment), 55/S/2, Q3 · 1 mark</span></div>
+  
+  <p>A conducting sphere of radius R is given a charge Q. Consider three points A, B and C — A at the centre, B at a distance R/2 from the centre and C on the surface of the sphere. The electric potentials at these points are such that :</p><div class="opts"><span>(A) V<sub>A</sub> = V<sub>B</sub> = V<sub>C</sub></span><span>(B) V<sub>A</sub> = V<sub>B</sub> ≠ V<sub>C</sub></span><span>(C) V<sub>A</sub> ≠ V<sub>B</sub> ≠ V<sub>C</sub></span><span>(D) V<sub>A</sub> ≠ V<sub>B</sub> = V<sub>C</sub></span></div>
+  <div class="ansb"><p><b>Answer:</b> (A) V<sub>A</sub> = V<sub>B</sub> = V<sub>C</sub></p><p>Scheme gives the option. A conductor is an equipotential volume.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Potential energy of charges</b><span>CBSE Board 2025 (compartment), 55/S/2, Q1 · 1 mark</span></div>
+  
+  <p>A point charge of 10 nC is fixed at the origin of x-y plane. A second point charge of – 20 nC is moved from point (5 cm, 0) to point (0, 5 cm). The change in the potential energy of the system of the two charges is :</p><div class="opts"><span>(A) 36 μJ</span><span>(B) – 36 μJ</span><span>(C) 72 μJ</span><span>(D) 0</span></div>
+  <div class="ansb"><p><b>Answer:</b> (D) Zero</p><p>Scheme gives the option. The distance from the origin stays 5 cm, so U does not change.</p><p class="note">Note: Unit restored as μJ (the text copy prints mJ); the answer does not depend on it.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Capacitor: battery removed</b><span>CBSE Board 2024 (compartment), 55/S/1, Q12 · 1 mark</span></div>
+  
+  <p>A parallel plate capacitor is charged by a battery. The battery is then disconnected and the plates of the charged capacitor are then moved farther apart. In the process :</p><div class="opts"><span>(A) the charge on the capacitor increases.</span><span>(B) the potential difference across the plates decreases.</span><span>(C) the capacitance of the capacitor increases.</span><span>(D) the electrostatic energy stored in the capacitor increases.</span></div>
+  <div class="ansb"><p><b>Answer:</b> (D)</p><p>Scheme gives the option. Q fixed, C falls, so U = Q<sup>2</sup>/2C rises (the work you do is stored).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Dipole potential energy</b><span>CBSE Board 2023, 55/4/1, Q34(c) · 2 marks</span></div>
+  
+  <p>An electric dipole of dipole moment of 6 × 10<sup>−7</sup> C-m is kept in a uniform electric field of 10<sup>4</sup> N/C such that the dipole moment and the electric field are parallel. Calculate the potential energy of the dipole.</p><p>OR</p><p>An electric dipole of dipole moment <b>p</b> is initially kept in a uniform electric field <b>E</b> such that <b>p</b> is perpendicular to <b>E</b>. Find the amount of work done in rotating the dipole to a position at which <b>p</b> becomes antiparallel to <b>E</b>.</p>
+  <div class="ansb"><p><b>Answer:</b> U = −6 × 10<sup>−3</sup> J. OR: W = +pE</p><p>U = −pE cos θ (½); θ = 0° (½); U = −(6 × 10<sup>−7</sup>)(10<sup>4</sup>) = −6 × 10<sup>−3</sup> J (1).</p><p>OR: W = −pE(cos θ<sub>2</sub> − cos θ<sub>1</sub>) (½); θ<sub>2</sub> = 180°, θ<sub>1</sub> = 90° (½); W = −pE(cos 180° − cos 90°) (½) = pE (½).</p><p class="note">Note: Part (c) of a case study; it stands alone. Powers of ten restored from the Hindi version of the paper.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Capacitor with dielectric</b><span>CBSE Board 2026 (compartment), 55/7/1, Q23 · 3 marks</span></div>
+  
+  <p>(a) Briefly explain the process of charging a parallel plate capacitor, when it is connected across a dc source.</p><p>(b) A capacitor, of capacitance C, plate area A and plate separation d is charged to V volts by a battery. The energy stored in it is U. After some time, the battery is disconnected and a slab of dielectric constant K, is inserted to fill the space between the plates of the capacitor. Let V′ and U′ now be the potential difference across the plates of the capacitor and the energy stored in it respectively. Find (V′/V) and (U′/U).</p>
+  <div class="ansb"><p><b>Answer:</b> (b) V′/V = 1/K, U′/U = 1/K</p><p>(a) (1) A battery across the plates sets up a potential difference and an electric field between them; charge flows (current for a short time) until the potential difference equals the battery voltage, then the current becomes zero.</p><p>(b) C′ = KC (½). Charge is conserved: CV = KCV′, so V′/V = 1/K (½). U′/U = (½C′V′<sup>2</sup>)/(½CV<sup>2</sup>) (½) = K(1/K)<sup>2</sup> = 1/K (½).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Energy and combination</b><span>CBSE Board 2023, 55/1/2, Q30 · 3 marks</span></div>
+  
+  <p>A 100 μF capacitor is charged by a 12 V battery.</p><p>(a) How much electrostatic energy is stored by the capacitor ?</p><p>(b) The capacitor is disconnected from the battery and connected in parallel to another uncharged 100 μF capacitor. What is the electrostatic energy stored by the system ?</p>
+  <div class="ansb"><p><b>Answer:</b> (a) 7.2 mJ (b) 3.6 mJ</p><p>(a) U = ½CV<sup>2</sup> (½) = ½ × 100 × 10<sup>−6</sup> × 12<sup>2</sup> = 72 × 10<sup>−4</sup> J = 7.2 mJ (½).</p><p>(b) C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = 200 μF (½); Q = CV = 100 × 10<sup>−6</sup> × 12 = 12 × 10<sup>−4</sup> C (½); U = Q<sup>2</sup>/2C<sub>eq</sub> (½) = (12 × 10<sup>−4</sup>)<sup>2</sup>/(2 × 200 × 10<sup>−6</sup>) = 3.6 mJ (½).</p><p class="note">Note: Half of the energy is lost as heat when the charge is shared.</p></div></article></section><h2 class="chap" id="ch14">Chapter 14: Semiconductor Electronics</h2><section class="part"><div class="lead"><h2>Semiconductor Electronics: formula sheet</h2><p>14 formulas</p></div>
+  <div class="grid"><section class="card"><h3>Energy bands</h3><div class="f"><div class="fn">Band gap E<sub>g</sub></div><div class="fx">Conductor: E<sub>g</sub> ≈ 0 (bands overlap); semiconductor: E<sub>g</sub> < 3 eV; insulator: E<sub>g</sub> > 3 eV</div></div><div class="f"><div class="fn">Typical band gaps</div><div class="fx">Si 1.1 eV; Ge 0.71 eV; C (diamond) 5.4 eV</div><div class="fs">Smaller gap → more carriers at room temperature</div></div></section><section class="card"><h3>Carrier concentrations</h3><div class="f"><div class="fn">Intrinsic semiconductor</div><div class="fx">n<sub>e</sub> = n<sub>h</sub> = n<sub>i</sub></div><div class="fs">n<sub>i</sub> rises with temperature</div></div><div class="f"><div class="fn">Thermal equilibrium (doped too)</div><div class="fx">n<sub>e</sub> n<sub>h</sub> = n<sub>i</sub><sup>2</sup></div><div class="fs">Use it to find the minority carrier density</div></div><div class="f"><div class="fn">n-type</div><div class="fx">n<sub>e</sub> ≈ N<sub>D</sub> ≫ n<sub>h</sub></div><div class="fs">Pentavalent donors: P, As, Sb</div></div><div class="f"><div class="fn">p-type</div><div class="fx">n<sub>h</sub> ≈ N<sub>A</sub> ≫ n<sub>e</sub></div><div class="fs">Trivalent acceptors: B, Al, Ga, In</div></div><div class="f"><div class="fn">Energy to free the donor electron</div><div class="fx">≈ 0.01 eV (Ge), ≈ 0.05 eV (Si)</div><div class="fs">Donor level lies just below the conduction band</div></div></section><section class="card"><h3>p-n junction diode</h3><div class="f"><div class="fn">Threshold (cut-in) voltage</div><div class="fx">≈ 0.7 V (Si), ≈ 0.2 V (Ge)</div><div class="fs">Current rises sharply after it in forward bias</div></div><div class="f"><div class="fn">Effective barrier</div><div class="fx">Forward bias: V<sub>0</sub> − V ; Reverse bias: V<sub>0</sub> + V</div><div class="fs">V<sub>0</sub> = barrier potential</div></div><div class="f"><div class="fn">Dynamic resistance</div><div class="fx">r<sub>d</sub> = ΔV/ΔI</div><div class="fs">Ratio of small changes on the V-I curve</div></div><div class="f"><div class="fn">Typical currents</div><div class="fx">Forward: mA (majority carriers); Reverse: μA (minority carriers)</div><div class="fs">Reverse current is nearly constant until breakdown</div></div></section><section class="card"><h3>Rectifiers</h3><div class="f"><div class="fn">Half-wave output frequency</div><div class="fx">f<sub>out</sub> = f<sub>in</sub></div><div class="fs">50 Hz mains → 50 Hz pulses</div></div><div class="f"><div class="fn">Full-wave output frequency</div><div class="fx">f<sub>out</sub> = 2f<sub>in</sub></div><div class="fs">50 Hz mains → 100 Hz pulses</div></div><div class="f"><div class="fn">Diodes used</div><div class="fx">Half-wave: 1 ; centre-tap full-wave: 2</div><div class="fs">In full-wave, one diode is forward biased and the other reverse biased in each half cycle</div></div></section></div></section><section class="part"><div class="lead"><h2>Semiconductor Electronics: diagrams and explanations</h2><p>Open one, try the next line yourself, then tap Next step.</p></div>
+  <details class="d" data-i="0"><summary>Energy band picture of solids</summary><div class="dbody"><p class="goal">Explain metal, semiconductor and insulator using bands.</p>
+  <ol class="steps"><li class="">In a crystal the energy levels of atoms spread into bands; the outer electrons fill the valence band</li><li class="hide">The next higher band is the conduction band; the gap between them is E<sub>g</sub></li><li class="hide">Metal: the bands overlap (or the conduction band is partly filled), so electrons move freely</li><li class="hide">Insulator: E<sub>g</sub> > 3 eV; at room temperature almost no electron can cross the gap</li><li class="hide">Semiconductor: E<sub>g</sub> < 3 eV; some electrons cross by thermal energy, leaving holes in the valence band</li><li class="hide">At 0 K a pure semiconductor behaves as an insulator</li></ol>
+  <div class="res hide">Result: Draw three diagrams: overlapping bands, small gap (Si 1.1 eV), large gap (diamond 5.4 eV)</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="1"><summary>Formation of a p-n junction</summary><div class="dbody"><p class="goal">Explain diffusion, drift, the depletion layer and the barrier potential.</p>
+  <ol class="steps"><li class="">Holes are more concentrated on the p-side, electrons on the n-side</li><li class="hide">Due to this concentration gradient, holes diffuse to the n-side and electrons to the p-side: diffusion current</li><li class="hide">They leave behind immobile ions: negative acceptor ions on the p-side, positive donor ions on the n-side</li><li class="hide">This region, empty of free carriers, is the depletion layer (a space-charge region)</li><li class="hide">The ions set up an electric field from n to p, which sweeps minority carriers across: drift current, opposite to diffusion current</li><li class="hide">The resulting potential difference across the layer is the barrier potential; equilibrium is reached when drift current = diffusion current</li></ol>
+  <div class="res hide">Result: No net current in equilibrium; barrier ≈ 0.7 V (Si)</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="2"><summary>Diode in forward and reverse bias</summary><div class="dbody"><p class="goal">Effect of the applied voltage V on the barrier and the current.</p>
+  <ol class="steps"><li class="">Forward bias: p-side to the + terminal, n-side to the − terminal</li><li class="hide">The applied field opposes the barrier field: barrier falls to V<sub>0</sub> − V and the depletion layer narrows</li><li class="hide">Majority carriers diffuse across in large numbers: current of a few mA, rising sharply above the threshold voltage</li><li class="hide">Reverse bias: n-side to the + terminal, p-side to the − terminal</li><li class="hide">The barrier rises to V<sub>0</sub> + V and the depletion layer widens</li><li class="hide">Only minority carriers drift across: a small current (μA) that hardly changes with voltage until breakdown</li></ol>
+  <div class="res hide">Result: Diode conducts well in forward bias and almost not at all in reverse bias</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="3"><summary>V-I characteristics of a p-n junction diode</summary><div class="dbody"><p class="goal">Circuits and graph.</p>
+  <ol class="steps"><li class="">Forward circuit: battery through a rheostat (potential divider), voltmeter across the diode, milliammeter in series</li><li class="hide">Reverse circuit: battery reversed, voltmeter across the diode, microammeter in series</li><li class="hide">Vary V in small steps and record I</li><li class="hide">Forward graph: almost no current until the threshold (≈ 0.7 V for Si), then I rises very steeply</li><li class="hide">Reverse graph: small, nearly constant current (μA) until the breakdown voltage, where it rises suddenly</li><li class="hide">Dynamic resistance from the graph: r<sub>d</sub> = ΔV/ΔI</li></ol>
+  <div class="res hide">Result: Draw both circuits and the full V-I curve with the threshold and breakdown marked</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="4"><summary>Half-wave rectifier</summary><div class="dbody"><p class="goal">Convert AC to pulsating DC with one diode.</p>
+  <ol class="steps"><li class="">AC from a transformer secondary is applied across a diode in series with a load resistor R<sub>L</sub></li><li class="hide">Positive half cycle: the diode is forward biased and conducts; voltage appears across R<sub>L</sub></li><li class="hide">Negative half cycle: the diode is reverse biased; no current, no output</li><li class="hide">Output is one pulse per cycle, always in one direction</li></ol>
+  <div class="res hide">Result: Output frequency = input frequency; draw input and output waveforms</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details><details class="d" data-i="5"><summary>Full-wave rectifier (centre-tap)</summary><div class="dbody"><p class="goal">Use both halves of the AC cycle with two diodes.</p>
+  <ol class="steps"><li class="">The centre tap of the transformer secondary is the reference; diodes D<sub>1</sub> and D<sub>2</sub> connect the two ends to the load R<sub>L</sub></li><li class="hide">First half cycle: one end A is positive with respect to the centre tap, so D<sub>1</sub> conducts and D<sub>2</sub> is reverse biased</li><li class="hide">Second half cycle: end B becomes positive, so D<sub>2</sub> conducts and D<sub>1</sub> is reverse biased</li><li class="hide">In both halves the current through R<sub>L</sub> flows in the same direction</li><li class="hide">Output: pulsating DC with two pulses per input cycle</li></ol>
+  <div class="res hide">Result: Output frequency = 2 × input frequency (100 Hz from 50 Hz mains)</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details></section><section class="part"><div class="lead"><h2>Semiconductor Electronics: key ideas</h2><p>Read once before the paper.</p></div>
+  <div class="two"><section class="card"><h3>Key concepts</h3><ul class="pts"><li>Semiconductors have resistivity between metals and insulators; their conductivity rises with temperature (more electrons cross the gap).</li><li>In a pure (intrinsic) semiconductor electrons and holes are equal in number; holes move in the valence band.</li><li>Doping with a pentavalent element gives n-type (donor level just below the conduction band); trivalent gives p-type (acceptor level just above the valence band).</li><li>An extrinsic semiconductor is electrically neutral: the extra carriers are balanced by the fixed ions.</li><li>In n-type, electrons stay the majority even though recombination goes on, because donors keep supplying electrons while holes come only from thermal generation.</li><li>The depletion layer contains immobile ions, not free carriers.</li><li>Forward bias lowers the barrier and narrows the depletion layer; reverse bias raises the barrier and widens it.</li><li>A diode lets current pass mainly in one direction, which is why it can rectify AC.</li></ul></section>
+  <section class="card"><h3>Common mistakes</h3><ul class="pts mist"><li>Saying n-type is negatively charged. It is neutral.</li><li>Saying germanium has the larger band gap. Si 1.1 eV > Ge 0.71 eV.</li><li>Calling the depletion layer “full of carriers”. It is depleted of carriers; only ions remain.</li><li>Mixing up the currents: forward current is due to majority carriers (diffusion), reverse current to minority carriers (drift).</li><li>Writing the full-wave output frequency as 50 Hz for 50 Hz mains. It is 100 Hz.</li><li>Using n<sub>e</sub> = n<sub>h</sub> for a doped semiconductor. Use n<sub>e</sub>n<sub>h</sub> = n<sub>i</sub><sup>2</sup>.</li></ul></section></div></section><section class="part"><div class="lead"><h2>Semiconductor Electronics: board questions</h2><p>8 CBSE board PYQs · tap a question for the marking-scheme answer</p></div>
+  <div class="filter"><button data-qf="All" aria-pressed="true">All</button><button data-qf="Energy bands" aria-pressed="false">Energy bands</button><button data-qf="Intrinsic semiconductor" aria-pressed="false">Intrinsic semiconductor</button><button data-qf="Extrinsic semiconductor" aria-pressed="false">Extrinsic semiconductor</button><button data-qf="p-n junction formation" aria-pressed="false">p-n junction formation</button><button data-qf="Biasing" aria-pressed="false">Biasing</button><button data-qf="Rectifier" aria-pressed="false">Rectifier</button></div>
+  <article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Energy bands</b><span>CBSE Board 2023 (compartment), 55/C/1, Q18 · 1 mark</span></div>
+  <p class="small">Assertion-Reason: (A) both true, R explains A · (B) both true, R does not explain A · (C) A true, R false · (D) A false, R false</p>
+  <p><b>Assertion (A) :</b> Silicon is preferred over germanium for making semiconductor devices.</p><p><b>Reason (R) :</b> The energy gap for germanium is more than the energy gap for silicon.</p>
+  <div class="ansb"><p><b>Answer:</b> (c) A is true, but R is false</p><p>Scheme: (c). Ge has the smaller gap (≈ 0.71 eV) than Si (≈ 1.1 eV).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Energy bands</b><span>CBSE Board 2024, 55/2/1, Q21 · 2 marks</span></div>
+  
+  <p>How does the energy gap of an intrinsic semiconductor effectively change when doped with a (a) trivalent impurity, and (b) pentavalent impurity ? Justify your answer in each case.</p>
+  <div class="ansb"><p><b>Answer:</b> Decreases in both cases</p><p>(a) Trivalent: decreases (½); an acceptor energy level forms just above the top of the valence band (½).</p><p>(b) Pentavalent: decreases (½); a donor level forms just below the bottom of the conduction band (½).</p><p>Scheme: credit for the justification if a band diagram is drawn.</p><p class="note">Note: “Effective gap decreases” is CBSE’s wording; NCERT talks of donor and acceptor levels instead.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Intrinsic semiconductor</b><span>CBSE Board 2025 (compartment), 55/S/1, Q16 · 1 mark</span></div>
+  <p class="small">Assertion-Reason: (A) both true, R explains A · (B) both true, R does not explain A · (C) A true, R false · (D) A false, R false</p>
+  <p><b>Assertion (A) :</b> The electrical conductivity of a pure Ge crystal increases with increase in its temperature.</p><p><b>Reason (R) :</b> The number of electrons excited by thermal excitation from the valence band to the conduction band, in a semiconductor, increases with increase in temperature.</p>
+  <div class="ansb"><p><b>Answer:</b> (A) Both true, and R explains A</p><p>Scheme: (A).</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Extrinsic semiconductor</b><span>CBSE Board 2024, 55/3/1, Q12 · 1 mark</span></div>
+  
+  <p>Si is doped with a pentavalent element. The energy required to set the additional electron free is about :</p><div class="opts"><span>(A) 0·01 eV</span><span>(B) 0·05 eV</span><span>(C) 0·72 eV</span><span>(D) 1·1 eV</span></div>
+  <div class="ansb"><p><b>Answer:</b> (B) 0·05 eV</p><p>Scheme gives the option. (0.01 eV is the value for Ge.)</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Extrinsic semiconductor</b><span>CBSE Board 2025, 55/6/1, Q21 · 2 marks</span></div>
+  
+  <p>In an n-type semiconductor electron-hole combination is a continuous process at room temperature. Yet the electron concentration is always greater than the hole concentration in it. Explain.</p>
+  <div class="ansb"><p><b>Answer:</b> Donors supply extra electrons; holes come only from thermal generation</p><p>(2) In a doped semiconductor the conduction electrons come from the donors as well as from intrinsic generation, while the holes come only from the intrinsic source.</p><p class="note">Note: The scheme gives the 2 marks for this explanation as a whole. You can add that recombination removes electrons and holes in equal numbers, so the excess of electrons remains.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>p-n junction formation</b><span>CBSE Board 2024 (compartment), 55/S/3, Q17 · 2 marks</span></div>
+  
+  <p>Explain the terms depletion layer and potential barrier for a junction diode and their formation.</p>
+  <div class="ansb"><p><b>Answer:</b> Depletion layer = space-charge region of immobile ions; barrier = potential difference across it</p><p>Depletion layer (1): due to the concentration gradient, holes diffuse from p to n (and electrons from n to p), leaving immobile ionised acceptors (negative) on the p-side and donors (positive) on the n-side; this space-charge region on both sides is the depletion layer.</p><p>Potential barrier (1): the positive space charge on the n-side and negative space charge on the p-side set up a potential difference across the junction, called the potential barrier.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Biasing</b><span>CBSE Board 2024 (compartment), 55/S/1, Q11 · 1 mark</span></div>
+  
+  <p>Which of the following statements is not true for a p-n junction diode under reverse bias ?</p><div class="opts"><span>(A) The current is almost independent of the applied voltage.</span><span>(B) Holes flow from p-side to n-side.</span><span>(C) Electric field in the depletion region increases.</span><span>(D) n-side of the junction is connected to +ve terminal and p-side to –ve terminal of the battery.</span></div>
+  <div class="ansb"><p><b>Answer:</b> (B)</p><p>Scheme gives the option. In reverse bias, majority holes are pulled away from the junction; only minority carriers drift.</p></div></article><article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>Rectifier</b><span>CBSE Board 2023, 55/3/1, Q25 · 2 marks</span></div>
+  
+  <p>Explain the property of a p-n junction which makes it suitable for rectifying alternating voltages. Differentiate between a half-wave and a full-wave rectifier.</p>
+  <div class="ansb"><p><b>Answer:</b> It conducts only in forward bias (one-way device)</p><p>Property (1): the p-n junction conducts in forward bias only (it is a unidirectional device).</p><p>Difference (1): a half-wave rectifier gives output for only one half of the input cycle; a full-wave rectifier gives output for both halves. Full credit also for the two output waveforms.</p></div></article></section></div></main>
+<footer class="wrap">
+ <p>Questions are copied from official CBSE Physics (042) board papers (main and compartment, 2023 to 2026) and their answers from the official CBSE marking schemes. Some symbols (minus signs, μ, Greek letters, powers of ten) were lost in the text copies of the papers and are restored from the marking scheme or the physics; those questions carry a note. Flashcard scores and opened answers are not saved: they reset when the page is closed.</p>
+</footer>
+<script>
+{
+const e0='ε<sub>0</sub>', k='1/4π'+e0, P='4π'+e0;
+const sq=x=>x+'<sup>2</sup>', cu=x=>x+'<sup>3</sup>', v=x=>'<b>'+x+'</b>';
+
+/* ===== CHAPTER DATA: add a new chapter by adding one object to this array ===== */
+const CH=[
+{id:'ch01',n:1,title:'Electric Charges and Fields',
+ formulas:[
+  {g:'Charge and Coulomb’s law',items:[
+   ['Quantisation of charge','q = ne','n = integer, e = 1.6 × 10<sup>−19</sup> C'],
+   ['Coulomb’s law','F = (1/4π'+e0+') q<sub>1</sub>q<sub>2</sub>/'+sq('r'),'k = 1/4π'+e0+' = 9 × 10<sup>9</sup> N m<sup>2</sup> C<sup>−2</sup>; '+e0+' = 8.854 × 10<sup>−12</sup> C<sup>2</sup> N<sup>−1</sup> m<sup>−2</sup>'],
+   ['Vector form (force on q<sub>2</sub> by q<sub>1</sub>)',v('F')+'<sub>21</sub> = (1/4π'+e0+') (q<sub>1</sub>q<sub>2</sub>/'+sq('r<sub>21</sub>')+') r̂<sub>21</sub>','r̂<sub>21</sub> points from q<sub>1</sub> to q<sub>2</sub>'],
+   ['Superposition',v('F')+'<sub>1</sub> = '+v('F')+'<sub>12</sub> + '+v('F')+'<sub>13</sub> + … + '+v('F')+'<sub>1n</sub>','Add the forces as vectors'],
+   ['Force in a medium','F<sub>medium</sub> = F<sub>vacuum</sub>/K','K = ε/'+e0+' = dielectric constant (relative permittivity)']]},
+  {g:'Electric field',items:[
+   ['Definition',v('E')+' = '+v('F')+'/q<sub>0</sub>','Unit N C<sup>−1</sup> (same as V m<sup>−1</sup>); q<sub>0</sub> = small test charge'],
+   ['Point charge',v('E')+' = (1/4π'+e0+') (q/'+sq('r')+') r̂','Outward for +q, inward for −q'],
+   ['Force and acceleration in a field',v('F')+' = q'+v('E')+'; a = qE/m','Electron accelerates opposite to '+v('E')],
+   ['Charge densities','λ = Q/L, σ = Q/A, ρ = Q/V','Units C m<sup>−1</sup>, C m<sup>−2</sup>, C m<sup>−3</sup>']]},
+  {g:'Electric dipole',items:[
+   ['Dipole moment',v('p')+' = q × 2'+v('a'),'Direction from −q to +q; unit C m'],
+   ['Field on the axis (r ≫ a)',v('E')+' = 2'+v('p')+'/(4π'+e0+cu(' r')+')','Along '+v('p')+'. Exact: 2pr/[4π'+e0+'('+sq('r')+' − '+sq('a')+')<sup>2</sup>]'],
+   ['Field on the equatorial line (r ≫ a)',v('E')+' = −'+v('p')+'/(4π'+e0+cu(' r')+')','Opposite to '+v('p')+'. Exact: −p/[4π'+e0+'('+sq('r')+' + '+sq('a')+')<sup>3/2</sup>]'],
+   ['Axis vs equator (same r ≫ a)','E<sub>axis</sub> = 2E<sub>equator</sub>','Dipole field falls as 1/'+cu('r')+', point charge as 1/'+sq('r')],
+   ['Torque in a uniform field',v('τ')+' = '+v('p')+' × '+v('E')+'; τ = pE sin θ','Net force is zero; τ<sub>max</sub> = pE at θ = 90°']]},
+  {g:'Flux and Gauss’s law',items:[
+   ['Electric flux','Δφ = '+v('E')+'·Δ'+v('S')+' = EΔS cos θ','Scalar; unit N m<sup>2</sup> C<sup>−1</sup>; θ = angle between '+v('E')+' and the normal'],
+   ['Gauss’s law','φ = ∮'+v('E')+'·d'+v('S')+' = q<sub>enclosed</sub>/'+e0,'Independent of the size and shape of the closed surface'],
+   ['Infinite line charge','E = λ/(2π'+e0+' r)','Radial; Gaussian surface: coaxial cylinder'],
+   ['Infinite plane sheet','E = σ/(2'+e0+')','Normal to the sheet, independent of distance'],
+   ['Two oppositely charged sheets (±σ)','E = σ/'+e0+' between, 0 outside','The two σ/2'+e0+' fields add between the sheets'],
+   ['Thin spherical shell (radius R)','r ≥ R: E = q/(4π'+e0+' '+sq('r')+') ; r < R: E = 0','Outside it acts as if all charge were at the centre; q = 4π'+sq('R')+'σ']]}],
+ derivations:[
+  {t:'Field on the axial line of a dipole',goal:'Charges −q at A and +q at B, AB = 2a; point P on the axis at distance r from the centre O, on the side of +q.',steps:[
+   'Field at P due to −q (distance r + a): E<sub>−q</sub> = −q/[4π'+e0+'(r + a)<sup>2</sup>] p̂',
+   'Field at P due to +q (distance r − a): E<sub>+q</sub> = q/[4π'+e0+'(r − a)<sup>2</sup>] p̂',
+   'Add them: E = (q/4π'+e0+') [1/(r − a)<sup>2</sup> − 1/(r + a)<sup>2</sup>] p̂',
+   'Simplify the bracket: 4ar/('+sq('r')+' − '+sq('a')+')<sup>2</sup>, so E = (q/4π'+e0+') · 4ar/('+sq('r')+' − '+sq('a')+')<sup>2</sup> p̂',
+   'Use p = q(2a): E = 2pr/[4π'+e0+'('+sq('r')+' − '+sq('a')+')<sup>2</sup>] p̂',
+   'For r ≫ a, ('+sq('r')+' − '+sq('a')+')<sup>2</sup> ≈ r<sup>4</sup>'],
+   res:v('E')+' = 2'+v('p')+'/(4π'+e0+cu(' r')+'), along the dipole moment'},
+  {t:'Field on the equatorial line of a dipole',goal:'Point P on the perpendicular bisector, at distance r from O; each charge is √('+sq('r')+' + '+sq('a')+') from P.',steps:[
+   'Magnitudes are equal: E<sub>+q</sub> = E<sub>−q</sub> = q/[4π'+e0+'('+sq('r')+' + '+sq('a')+')]',
+   'Directions: E<sub>+q</sub> points away from +q, E<sub>−q</sub> points towards −q',
+   'Components perpendicular to the dipole axis are equal and opposite, so they cancel',
+   'Components along the axis add, both pointing from +q towards −q (opposite to '+v('p')+'): E = 2E<sub>+q</sub> cos θ',
+   'cos θ = a/√('+sq('r')+' + '+sq('a')+'), so E = 2qa/[4π'+e0+'('+sq('r')+' + '+sq('a')+')<sup>3/2</sup>]',
+   'Write 2qa = p and attach the direction: '+v('E')+' = −'+v('p')+'/[4π'+e0+'('+sq('r')+' + '+sq('a')+')<sup>3/2</sup>]',
+   'For r ≫ a, ('+sq('r')+' + '+sq('a')+')<sup>3/2</sup> ≈ '+cu('r')],
+   res:v('E')+' = −'+v('p')+'/(4π'+e0+cu(' r')+'), opposite to the dipole moment'},
+  {t:'Torque on a dipole in a uniform field',goal:'Dipole of moment '+v('p')+' making angle θ with a uniform field '+v('E')+'.',steps:[
+   'Force on +q is q'+v('E')+'; force on −q is −q'+v('E')+'',
+   'Net force = q'+v('E')+' − q'+v('E')+' = 0, so the dipole does not translate',
+   'The two forces act at different points, so they form a couple',
+   'Perpendicular distance between the lines of the two forces = 2a sin θ',
+   'Torque magnitude = force × arm = qE × 2a sin θ = pE sin θ',
+   'The torque tends to turn '+v('p')+' along '+v('E')],
+   res:v('τ')+' = '+v('p')+' × '+v('E')+', τ = pE sin θ'},
+  {t:'Field of an infinitely long straight charged wire (Gauss’s law)',goal:'Wire with linear charge density λ; find E at distance r.',steps:[
+   'By symmetry E is radial and has the same magnitude at all points at distance r',
+   'Choose a coaxial cylindrical Gaussian surface of radius r and length l',
+   'Flat end faces: '+v('E')+' is parallel to the faces, so flux through them is zero',
+   'Curved surface: '+v('E')+' is along the normal everywhere, so flux = E × 2πrl',
+   'Charge enclosed = λl',
+   'Gauss’s law: E × 2πrl = λl/'+e0],
+   res:v('E')+' = λ/(2π'+e0+' r) n̂ (n̂ = radial unit vector; outward for λ > 0)'},
+  {t:'Field of a uniformly charged infinite plane sheet',goal:'Sheet with surface charge density σ.',steps:[
+   'By symmetry '+v('E')+' is normal to the sheet, pointing away on both sides (σ > 0)',
+   'Choose a cylinder of cross-section A that passes through the sheet, its ends parallel to the sheet',
+   'Curved surface: '+v('E')+' is parallel to it, so no flux',
+   'Each flat end gives flux EA, so total flux = 2EA',
+   'Charge enclosed = σA',
+   'Gauss’s law: 2EA = σA/'+e0],
+   res:v('E')+' = σ/(2'+e0+') n̂, the same at every distance from the sheet'},
+  {t:'Field of a uniformly charged thin spherical shell',goal:'Shell of radius R, charge q = 4π'+sq('R')+'σ; find E outside and inside.',steps:[
+   'By symmetry '+v('E')+' is radial and depends only on r',
+   'Outside (r > R): take a concentric spherical Gaussian surface of radius r',
+   'Flux = E × 4π'+sq('r')+' and charge enclosed = q',
+   'So E × 4π'+sq('r')+' = q/'+e0+', giving E = q/(4π'+e0+' '+sq('r')+') — as if q were at the centre',
+   'In terms of σ: E = σ'+sq('R')+'/('+e0+' '+sq('r')+')',
+   'Inside (r < R): a Gaussian sphere of radius r encloses no charge',
+   'So E × 4π'+sq('r')+' = 0, giving E = 0'],
+   res:'Outside: E = q/(4π'+e0+' '+sq('r')+') r̂ ; Inside: E = 0'}],
+ concepts:[
+  'Charge is quantised (q = ne), conserved, and adds like a scalar (algebraic sum).',
+  'Coulomb’s law is for point charges; the force acts along the line joining them, and forces add by superposition.',
+  'Field lines start on positive charges and end on negative charges (or at infinity), never cross, and never form closed loops in electrostatics.',
+  'Closer field lines mean a stronger field; a uniform field has parallel, equally spaced lines.',
+  'Dipole field falls as 1/'+cu('r')+'; a point charge field falls as 1/'+sq('r')+'.',
+  'In a uniform field a dipole feels zero net force but a torque; in a non-uniform field it also feels a net force.',
+  'Total flux through a closed surface depends only on the charge enclosed, not on the size or shape of the surface or where the charge sits inside it.',
+  'Gauss’s law is always true, but it gives E easily only when symmetry (line, plane, sphere) makes E constant over the surface.'],
+ mistakes:[
+  'Taking '+v('p')+' from + to −. It points from −q to +q.',
+  'Forgetting that the equatorial field points opposite to '+v('p')+'.',
+  'Writing σ/'+e0+' for a single sheet. A single sheet gives σ/2'+e0+'.',
+  'Thinking E = 0 on a Gaussian surface when the enclosed charge is zero. Only the total flux is zero.',
+  'Forgetting that E in Gauss’s law is due to all charges, inside and outside the surface.',
+  'Not converting μC to 10<sup>−6</sup> C and cm to m before using k = 9 × 10<sup>9</sup>.',
+  'Calling flux a vector. Flux is a scalar.'],
+ checks:[
+  ['Flux through a closed surface that encloses a dipole?','Zero (net enclosed charge is zero)'],
+  ['Field at the centre of a uniformly charged ring?','Zero (opposite elements cancel)'],
+  ['Field inside a charged thin spherical shell?','Zero'],
+  ['Net force on a dipole in a uniform field?','Zero (only a torque acts)'],
+  ['Dipole in a uniform field: stable equilibrium angle?','θ = 0° ('+v('p')+' along '+v('E')+')'],
+  ['Radius of a Gaussian sphere is doubled. Flux?','Unchanged: q/'+e0],
+  ['Why can two field lines never cross?','At the crossing point the field would have two directions'],
+  ['SI unit of electric flux?','N m<sup>2</sup> C<sup>−1</sup> (or V m)']],
+ questions:[
+  {c:'Coulomb’s law',src:'CBSE Board 2025 (compartment), 55/S/2, Q22',m:3,
+   q:['Write Coulomb’s law in vector form. Two point charges q<sub>1</sub> = 10 μC and q<sub>2</sub> = 20 μC are located at points (0, 0) and (3 cm, 4 cm) in x-y plane respectively. Find (i) the magnitude of the force exerted on q<sub>2</sub> by q<sub>1</sub>, and (ii) the angle that the force makes with the x-axis.'],
+   a:'(i) 720 N (ii) θ = tan<sup>−1</sup>(4/3) ≈ 53°',
+   s:['Vector form: '+v('F')+'<sub>21</sub> = (1/4π'+e0+')(q<sub>1</sub>q<sub>2</sub>/'+sq('r')+') r̂<sub>21</sub> (½).','F = (1/4π'+e0+') q<sub>1</sub>q<sub>2</sub>/'+sq('r')+' (½) = 9 × 10<sup>9</sup> × 10 × 10<sup>−6</sup> × 20 × 10<sup>−6</sup>/(5 × 5 × 10<sup>−4</sup>) (½) = 720 N (½).','(ii) tan θ = 4/3, θ = tan<sup>−1</sup>(4/3) (1).'],
+   note:'μ restored (the text copy prints "mC"). The vector-form line is an image in the scheme text; the formula shown is the standard one.'},
+  {c:'Superposition',src:'CBSE Board 2024 (compartment), 55/S/1, Q21(b)',m:2,
+   q:['Two point charges of 3 μC and 4 μC are kept in air at (0·3 m, 0) and (0, 0.3 m) in x-y plane. Find the magnitude and direction of the net electric field produced at the origin (0, 0).'],
+   a:'5 × 10<sup>5</sup> N/C, at tan<sup>−1</sup>(4/3) to the x-axis, in the third quadrant',
+   s:['E<sub>1</sub> = kq<sub>1</sub>/'+sq('r<sub>1</sub>')+' = 9 × 10<sup>9</sup> × 3 × 10<sup>−6</sup>/(0.3)<sup>2</sup> = 3 × 10<sup>5</sup> N/C along −î (½).','E<sub>2</sub> = 4 × 10<sup>5</sup> N/C along −ĵ (½).','E = √('+sq('E<sub>1</sub>')+' + '+sq('E<sub>2</sub>')+') = 5 × 10<sup>5</sup> N/C (½).','tan θ = 4/3, θ = tan<sup>−1</sup>(4/3), inclined to the x-axis in the III quadrant (½).'],
+   note:'This is the OR half of the question; θ ≈ 53° is measured below the −x axis.'},
+  {c:'Flux and Gauss’s law',src:'CBSE Board 2023 (compartment), 55/C/1, Q22',m:2,
+   q:['The inward and the outward electric flux through a Gaussian surface are 2φ and φ respectively.','(a) What is the net charge enclosed by the surface ?','(b) If the net outward flux through the surface were zero, can it be concluded that there were no charges inside the surface ? Justify your answer.'],
+   a:'(a) −φ'+e0+' (b) No',
+   s:['(a) Net outward flux = −2φ + φ = −φ (½); charge enclosed = −φ'+e0+' (½).','(b) No (½). There may be charges (positive and negative) with net charge zero (½).'],
+   note:'The symbol φ is lost in the text copy and restored here.'},
+  {c:'Flux and Gauss’s law',src:'CBSE Board 2025 (compartment), 55/S/1, Q22',m:3,
+   q:['Define electric flux. Is it a scalar or a vector quantity ? A point charge q is kept at a distance of d/2 directly above the centre of a square of side d. Use Gauss’ law to obtain the expression for the electric flux through the square. If the point charge is now moved to a point at a distance ‘d’ from the centre of the square and the side of the square is doubled, explain how the electric flux through the square will be affected.'],
+   a:'Scalar; φ = q/(6'+e0+'); unchanged',
+   s:['Definition: number of field lines crossing a surface normal to it, φ = ∮'+v('E')+'·d'+v('S')+' (½). Scalar (½).','Imagine a cube of side d with q at its centre; total flux = q/'+e0+' (½). The square is one face: φ = q/6'+e0+' (½).','Flux remains unchanged: it depends only on the charge enclosed, not on the size of the Gaussian surface (1).']},
+  {c:'Gauss’s law: line charge',src:'CBSE Board 2023, 55/3/2, Q4',m:1,
+   q:['An infinitely long uniformly charged wire produces an electric field of 18 × 10<sup>4</sup> N C<sup>−1</sup> at a distance of 1·0 cm. The linear charge density on the wire is :'],
+   o:['(a) 1·12 × 10<sup>−14</sup> C m<sup>−1</sup>','(b) 3·08 × 10<sup>−15</sup> C m<sup>−1</sup>','(c) 1·0 × 10<sup>−9</sup> C m<sup>−1</sup>','(d) 1·0 × 10<sup>−7</sup> C m<sup>−1</sup>'],
+   a:'(d) 1·0 × 10<sup>−7</sup> C m<sup>−1</sup>',
+   s:['Scheme gives the option. Working: λ = 2π'+e0+' r E = (0.01 × 18 × 10<sup>4</sup>)/(2 × 9 × 10<sup>9</sup>) = 1 × 10<sup>−7</sup> C/m.'],
+   note:'Minus signs on the option exponents are lost in the text copy and restored here.'},
+  {c:'Gauss’s law: sphere',src:'CBSE Board 2024, 55/1/2, Q2',m:1,
+   q:['A charged sphere of radius r has surface charge density σ. The electric field on its surface is E. If the radius of the sphere is doubled, keeping charge density the same, the ratio of the electric field on the old sphere to that on the new sphere will be :'],
+   o:['(A) 1','(B) 1/2','(C) 1/4','(D) 4'],a:'(A) 1',
+   s:['Scheme gives the option. Working: at the surface E = σ/'+e0+', which does not depend on r.']},
+  {c:'Electric dipole',src:'CBSE Board 2024 (compartment), 55/S/1, Q29(ii)',m:1,
+   q:['E<sub>1</sub> and E<sub>2</sub> are magnitudes of electric field due to a dipole, consisting of charges –q and +q separated by distance 2a, at points r (>> a) (1) on its axis, and (2) on equatorial plane, respectively. Then (E<sub>1</sub>/E<sub>2</sub>) is :'],
+   o:['(A) 1/4','(B) 1/2','(C) 2','(D) 4'],a:'(C) 2',
+   s:['Scheme gives the option. Working: E<sub>axis</sub> = 2p/4π'+e0+cu('r')+', E<sub>eq</sub> = p/4π'+e0+cu('r')+'.'],
+   note:'Part of a case study; this part stands alone.'},
+  {c:'Electric dipole',src:'CBSE Board 2024 (compartment), 55/S/1, Q29(iii)',m:1,
+   q:['An electric dipole of dipole moment 5.0 × 10<sup>−8</sup> Cm is placed in a region where an electric field of magnitude 1.0 × 10<sup>3</sup> N/C acts at a given instant. At that instant the electric field '+v('E')+' is inclined at an angle of 30° to dipole moment '+v('P')+'. The magnitude of torque acting on the dipole, at that instant is :'],
+   o:['(A) 2.5 × 10<sup>−5</sup> Nm','(B) 5.0 × 10<sup>−5</sup> Nm','(C) 1.0 × 10<sup>−4</sup> Nm','(D) 2.0 × 10<sup>−6</sup> Nm'],a:'(A) 2.5 × 10<sup>−5</sup> Nm',
+   s:['Scheme gives the option. Working: τ = pE sin 30° = 5 × 10<sup>−8</sup> × 10<sup>3</sup> × ½.'],
+   note:'Part of the same case study as the question above.'}]},
+
+{id:'ch02',n:2,title:'Electrostatic Potential and Capacitance',
+ formulas:[
+  {g:'Potential',items:[
+   ['Potential (definition)','V = W/q','Work by an external agent to bring a unit positive charge from infinity; unit volt = J C<sup>−1</sup>'],
+   ['Point charge','V = q/(4π'+e0+' r)','Scalar; sign of q included'],
+   ['System of charges','V = (1/4π'+e0+') Σ q<sub>i</sub>/r<sub>i</sub>','Add algebraically'],
+   ['Dipole (r ≫ a)','V = p cos θ/(4π'+e0+' '+sq('r')+') = '+v('p')+'·r̂/(4π'+e0+' '+sq('r')+')','Axis: ±p/4π'+e0+sq('r')+'; equatorial plane: V = 0'],
+   ['Charged spherical shell / conducting sphere','r ≥ R: V = q/(4π'+e0+' r); r ≤ R: V = q/(4π'+e0+' R)','Constant inside, although E = 0 there'],
+   ['Work on a charge','W<sub>A→B</sub> = q(V<sub>B</sub> − V<sub>A</sub>)','Work by external agent with no change in KE; path independent'],
+   ['Field and potential','E = −dV/dr ; uniform field: V = Ed','E points in the direction of steepest fall of V; unit V m<sup>−1</sup>']]},
+  {g:'Potential energy',items:[
+   ['Two charges','U = q<sub>1</sub>q<sub>2</sub>/(4π'+e0+' r<sub>12</sub>)','Use signs: negative for unlike charges'],
+   ['Three charges','U = (1/4π'+e0+')[q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub> + q<sub>1</sub>q<sub>3</sub>/r<sub>13</sub> + q<sub>2</sub>q<sub>3</sub>/r<sub>23</sub>]','One term per pair'],
+   ['Charge in an external potential','U = qV('+v('r')+')',''],
+   ['Two charges in an external field','U = q<sub>1</sub>V(r<sub>1</sub>) + q<sub>2</sub>V(r<sub>2</sub>) + q<sub>1</sub>q<sub>2</sub>/(4π'+e0+' r<sub>12</sub>)',''],
+   ['Dipole in a uniform field','U = −pE cos θ = −'+v('p')+'·'+v('E'),'Minimum (stable) at θ = 0°, maximum at 180°'],
+   ['Work to rotate a dipole θ<sub>1</sub> → θ<sub>2</sub>','W = pE(cos θ<sub>1</sub> − cos θ<sub>2</sub>)','90° → 180° gives W = pE']]},
+  {g:'Conductors',items:[
+   ['Inside a conductor','E = 0 ; V = constant','Excess charge sits only on the outer surface'],
+   ['Just outside the surface',v('E')+' = (σ/'+e0+') n̂','Field is normal to the surface']]},
+  {g:'Capacitors',items:[
+   ['Capacitance','C = Q/V','Unit farad (F); depends only on geometry and medium'],
+   ['Parallel-plate capacitor','C = '+e0+'A/d','Field between plates E = σ/'+e0+' = Q/'+e0+'A'],
+   ['Dielectric filling the gap','C = K'+e0+'A/d = KC<sub>0</sub>','Field inside the dielectric E = E<sub>0</sub>/K'],
+   ['Slab of thickness t between plates','C = '+e0+'A/[d − t + t/K]','Metal slab (K → ∞): C = '+e0+'A/(d − t)'],
+   ['Series','1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …','Same Q on each; C is less than the smallest'],
+   ['Parallel','C = C<sub>1</sub> + C<sub>2</sub> + …','Same V across each'],
+   ['Energy stored','U = Q<sup>2</sup>/2C = ½CV<sup>2</sup> = ½QV','Stored in the electric field'],
+   ['Energy density','u = ½'+e0+'E<sup>2</sup>','Energy per unit volume, J m<sup>−3</sup>'],
+   ['Charge sharing (connecting two capacitors)','V<sub>common</sub> = (C<sub>1</sub>V<sub>1</sub> + C<sub>2</sub>V<sub>2</sub>)/(C<sub>1</sub> + C<sub>2</sub>)','Total charge is conserved; some energy is lost as heat'],
+   ['Dielectric inserted, battery removed','Q same; C → KC; V → V/K; U → U/K',''],
+   ['Dielectric inserted, battery connected','V same; C → KC; Q → KQ; U → KU','']]}],
+ derivations:[
+  {t:'Potential due to a point charge',goal:'Charge Q at the origin; find V at distance r.',steps:[
+   'V(r) = work done by an external force in bringing a unit positive charge from infinity to r, slowly',
+   'At distance r′ the electric force on the unit charge is Q/(4π'+e0+' r′<sup>2</sup>) outward; the external force is equal and opposite',
+   'Work over a small step: dW = −[Q/(4π'+e0+' r′<sup>2</sup>)] dr′',
+   'Integrate from ∞ to r: W = −∫<sub>∞</sub><sup>r</sup> Q dr′/(4π'+e0+' r′<sup>2</sup>) = Q/(4π'+e0+' r)',
+   'The result holds for either sign of Q'],
+   res:'V = Q/(4π'+e0+' r)'},
+  {t:'Potential due to an electric dipole',goal:'Dipole of moment p = 2aq; point P at distance r from the centre, at angle θ with the axis.',steps:[
+   'V = (1/4π'+e0+')(q/r<sub>1</sub> − q/r<sub>2</sub>), where r<sub>1</sub>, r<sub>2</sub> are distances from +q and −q',
+   'Geometry: '+sq('r<sub>1</sub>')+' = '+sq('r')+' + '+sq('a')+' − 2ar cos θ and '+sq('r<sub>2</sub>')+' = '+sq('r')+' + '+sq('a')+' + 2ar cos θ',
+   'For r ≫ a, keep only first-order terms in a/r: 1/r<sub>1</sub> ≈ (1/r)(1 + a cos θ/r), 1/r<sub>2</sub> ≈ (1/r)(1 − a cos θ/r)',
+   'Subtract: q/r<sub>1</sub> − q/r<sub>2</sub> = 2qa cos θ/'+sq('r'),
+   'Put 2qa = p: V = p cos θ/(4π'+e0+' '+sq('r')+')',
+   'On the axis (θ = 0°, 180°): V = ±p/(4π'+e0+' '+sq('r')+'); on the equatorial plane (θ = 90°): V = 0'],
+   res:'V = '+v('p')+'·r̂/(4π'+e0+' '+sq('r')+'), falls as 1/'+sq('r')},
+  {t:'Relation between field and potential',goal:'Two close equipotential surfaces A (potential V + δV) and B (potential V), a normal distance δl apart.',steps:[
+   'Field '+v('E')+' is normal to the equipotentials, from the higher to the lower potential',
+   'Move a unit positive charge from B to A along the normal, against the field',
+   'Work done = |E| δl',
+   'This work equals the potential difference: |E| δl = V<sub>A</sub> − V<sub>B</sub> = δV',
+   'Since the field points towards decreasing potential, E = −δV/δl'],
+   res:'E = −dV/dl: E points where V falls fastest, and |E| = |ΔV|/Δl along the normal'},
+  {t:'Potential energy of a system of charges',goal:'Assemble q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub> one by one from infinity.',steps:[
+   'Bring q<sub>1</sub> first: there is no field yet, so no work is done',
+   'Bring q<sub>2</sub> to distance r<sub>12</sub>: work = q<sub>2</sub> × (potential of q<sub>1</sub>) = q<sub>1</sub>q<sub>2</sub>/(4π'+e0+' r<sub>12</sub>)',
+   'For two charges this work is stored as U = q<sub>1</sub>q<sub>2</sub>/(4π'+e0+' r<sub>12</sub>)',
+   'Bring q<sub>3</sub>: work = q<sub>3</sub>[q<sub>1</sub>/(4π'+e0+' r<sub>13</sub>) + q<sub>2</sub>/(4π'+e0+' r<sub>23</sub>)]',
+   'Add all the work; the order of assembly does not matter because the force is conservative'],
+   res:'U = (1/4π'+e0+')[q<sub>1</sub>q<sub>2</sub>/r<sub>12</sub> + q<sub>1</sub>q<sub>3</sub>/r<sub>13</sub> + q<sub>2</sub>q<sub>3</sub>/r<sub>23</sub>]'},
+  {t:'Potential energy of a dipole in a uniform field',goal:'Dipole '+v('p')+' in uniform '+v('E')+' at angle θ.',steps:[
+   'The field exerts a torque τ = pE sin θ',
+   'An external torque, equal and opposite, turns the dipole slowly from θ<sub>0</sub> to θ<sub>1</sub>',
+   'Work done = ∫<sub>θ<sub>0</sub></sub><sup>θ<sub>1</sub></sup> pE sin θ dθ = pE(cos θ<sub>0</sub> − cos θ<sub>1</sub>)',
+   'This work is stored as potential energy: U(θ<sub>1</sub>) − U(θ<sub>0</sub>) = pE(cos θ<sub>0</sub> − cos θ<sub>1</sub>)',
+   'Choose U = 0 at θ<sub>0</sub> = 90°'],
+   res:'U(θ) = −pE cos θ = −'+v('p')+'·'+v('E')},
+  {t:'Capacitance of a parallel-plate capacitor',goal:'Plates of area A, separation d (small compared with the plate size), charges ±Q.',steps:[
+   'Surface charge density on each plate: σ = Q/A',
+   'Each plate acts like an infinite sheet giving σ/2'+e0,
+   'Between the plates the two fields add: E = σ/'+e0+'; outside they cancel: E = 0',
+   'Potential difference: V = Ed = σd/'+e0+' = Qd/('+e0+'A)',
+   'C = Q/V'],
+   res:'C = '+e0+'A/d'},
+  {t:'Capacitance with a dielectric between the plates',goal:'Dielectric of constant K fills the gap; plates carry ±σ.',steps:[
+   'The field polarises the dielectric; induced charges −σ<sub>p</sub> and +σ<sub>p</sub> appear on its faces next to the +σ and −σ plates',
+   'Net field in the dielectric: E = (σ − σ<sub>p</sub>)/'+e0,
+   'V = Ed = (σ − σ<sub>p</sub>)d/'+e0,
+   'For a linear dielectric σ − σ<sub>p</sub> = σ/K, so V = σd/(K'+e0+') = Qd/(AK'+e0+')',
+   'C = Q/V'],
+   res:'C = K'+e0+'A/d = KC<sub>0</sub>'},
+  {t:'Capacitors in series and in parallel',goal:'Combine C<sub>1</sub>, C<sub>2</sub>, … into one equivalent C.',steps:[
+   'Series: the same charge Q sits on every capacitor',
+   'Voltages add: V = V<sub>1</sub> + V<sub>2</sub> + … = Q/C<sub>1</sub> + Q/C<sub>2</sub> + …',
+   'With V = Q/C: 1/C = 1/C<sub>1</sub> + 1/C<sub>2</sub> + …',
+   'Parallel: the same V is across every capacitor',
+   'Charges add: Q = Q<sub>1</sub> + Q<sub>2</sub> + … = C<sub>1</sub>V + C<sub>2</sub>V + …',
+   'With Q = CV: C = C<sub>1</sub> + C<sub>2</sub> + …'],
+   res:'Series: 1/C = Σ 1/C<sub>i</sub> ; Parallel: C = Σ C<sub>i</sub>'},
+  {t:'Energy stored in a capacitor and energy density',goal:'Charge the capacitor from 0 to Q in small steps.',steps:[
+   'When the charge is Q′, the potential difference is V′ = Q′/C',
+   'Work to move a further dQ′ from one plate to the other: dW = V′ dQ′ = (Q′/C) dQ′',
+   'Total work: W = ∫<sub>0</sub><sup>Q</sup> (Q′/C) dQ′ = Q<sup>2</sup>/2C',
+   'Using Q = CV: U = Q<sup>2</sup>/2C = ½CV<sup>2</sup> = ½QV',
+   'For a parallel-plate capacitor: U = ½('+e0+'A/d)(Ed)<sup>2</sup> = ½'+e0+'E<sup>2</sup> × (Ad)',
+   'Ad is the volume between the plates'],
+   res:'U = ½CV<sup>2</sup> ; energy density u = ½'+e0+'E<sup>2</sup>'}],
+ concepts:[
+  'Potential is a scalar; the work done by the electrostatic force does not depend on the path, so work around any closed path is zero.',
+  'Equipotential surfaces: no work is done moving a charge along them; E is always normal to them; they never intersect; they are closer where the field is stronger.',
+  'Point charge: equipotentials are concentric spheres. Uniform field: planes perpendicular to E. Far from any group of charges with net charge ≠ 0: nearly spheres.',
+  'Inside a conductor in electrostatics: E = 0, V is constant, excess charge sits on the surface, and E just outside is normal to the surface.',
+  'A cavity inside a conductor has zero field even if the conductor is in an outside field (electrostatic shielding).',
+  'A dielectric gets polarised and reduces the field inside it by K, so capacitance rises by K.',
+  'Capacitance depends only on geometry and the medium, not on Q or V.',
+  'When two charged conductors (or capacitors) are joined, charge flows until their potentials are equal; total charge is conserved but energy is lost.'],
+ mistakes:[
+  'Adding potentials as vectors. Potential is a scalar: add with signs.',
+  'Thinking V = 0 means E = 0. On a dipole’s equatorial plane V = 0 but E ≠ 0; inside a charged shell E = 0 but V ≠ 0.',
+  'Getting the dipole energy sign wrong: U = −pE cos θ, lowest at θ = 0°.',
+  'Saying a capacitor’s total charge is Q. Q is the charge on one plate; the net charge is zero.',
+  'Mixing up the two cases: battery removed keeps Q fixed; battery connected keeps V fixed.',
+  'In series, taking the voltage as equal. In series the charge is equal; in parallel the voltage is equal.',
+  'Forgetting that a metal sheet between plates increases C, while moving the plates apart decreases C.'],
+ checks:[
+  ['Work done moving a charge along an equipotential surface?','Zero'],
+  ['Potential on the equatorial plane of a dipole?','Zero'],
+  ['Battery removed, plates pulled apart: what happens to U?','Increases (Q fixed, C falls, U = Q<sup>2</sup>/2C)'],
+  ['Dielectric K inserted, battery removed: V becomes?','V/K'],
+  ['Dielectric K inserted, battery connected: Q becomes?','KQ'],
+  ['Energy density in an electric field?','u = ½'+e0+'E<sup>2</sup>'],
+  ['Three 4 μF capacitors give 6 μF how?','Two in series (2 μF) in parallel with the third'],
+  ['Field and potential inside a charged hollow conducting sphere?','E = 0; V = constant (equal to the surface value)']],
+ questions:[
+  {c:'Equipotential surfaces',src:'CBSE Board 2024, 55/3/1, Q1',m:1,
+   q:['Consider a group of charges q<sub>1</sub>, q<sub>2</sub>, q<sub>3</sub> … q<sub>n</sub> such that Σq ≠ 0. Then equipotentials at a large distance, due to this group are approximately :'],
+   o:['(A) Plane','(B) Spherical surface','(C) Paraboloidal surface','(D) Ellipsoidal surface'],a:'(B) Spherical surface',
+   s:['Scheme gives the option. From far away the group looks like a single point charge Σq.'],
+   note:'Part of the stem (“… q<sub>n</sub> such that Σq ≠”) is lost in the text copy and restored here.'},
+  {c:'Potential and work',src:'CBSE Board 2024, 55/3/1, Q2',m:1,
+   q:['A proton is taken from point P<sub>1</sub> to point P<sub>2</sub>, both located in an electric field. The potentials at points P<sub>1</sub> and P<sub>2</sub> are −5 V and +5 V respectively. Assuming that kinetic energies of the proton at points P<sub>1</sub> and P<sub>2</sub> are zero, the work done on the proton is :'],
+   o:['(A) −1·6 × 10<sup>−18</sup> J','(B) 1·6 × 10<sup>−18</sup> J','(C) Zero','(D) 0·8 × 10<sup>−18</sup> J'],a:'(B) 1·6 × 10<sup>−18</sup> J',
+   s:['Scheme gives the option. Working: W = e(V<sub>2</sub> − V<sub>1</sub>) = 1.6 × 10<sup>−19</sup> × 10 J.'],
+   note:'Minus signs are lost in the text copy; they are restored to match the scheme’s answer (B).'},
+  {c:'Conductors',src:'CBSE Board 2024 (compartment), 55/S/2, Q3',m:1,
+   q:['A conducting sphere of radius R is given a charge Q. Consider three points A, B and C — A at the centre, B at a distance R/2 from the centre and C on the surface of the sphere. The electric potentials at these points are such that :'],
+   o:['(A) V<sub>A</sub> = V<sub>B</sub> = V<sub>C</sub>','(B) V<sub>A</sub> = V<sub>B</sub> ≠ V<sub>C</sub>','(C) V<sub>A</sub> ≠ V<sub>B</sub> ≠ V<sub>C</sub>','(D) V<sub>A</sub> ≠ V<sub>B</sub> = V<sub>C</sub>'],
+   a:'(A) V<sub>A</sub> = V<sub>B</sub> = V<sub>C</sub>',s:['Scheme gives the option. A conductor is an equipotential volume.']},
+  {c:'Potential energy of charges',src:'CBSE Board 2025 (compartment), 55/S/2, Q1',m:1,
+   q:['A point charge of 10 nC is fixed at the origin of x-y plane. A second point charge of – 20 nC is moved from point (5 cm, 0) to point (0, 5 cm). The change in the potential energy of the system of the two charges is :'],
+   o:['(A) 36 μJ','(B) – 36 μJ','(C) 72 μJ','(D) 0'],a:'(D) Zero',
+   s:['Scheme gives the option. The distance from the origin stays 5 cm, so U does not change.'],
+   note:'Unit restored as μJ (the text copy prints mJ); the answer does not depend on it.'},
+  {c:'Capacitor: battery removed',src:'CBSE Board 2024 (compartment), 55/S/1, Q12',m:1,
+   q:['A parallel plate capacitor is charged by a battery. The battery is then disconnected and the plates of the charged capacitor are then moved farther apart. In the process :'],
+   o:['(A) the charge on the capacitor increases.','(B) the potential difference across the plates decreases.','(C) the capacitance of the capacitor increases.','(D) the electrostatic energy stored in the capacitor increases.'],
+   a:'(D)',s:['Scheme gives the option. Q fixed, C falls, so U = Q<sup>2</sup>/2C rises (the work you do is stored).']},
+  {c:'Dipole potential energy',src:'CBSE Board 2023, 55/4/1, Q34(c)',m:2,
+   q:['An electric dipole of dipole moment of 6 × 10<sup>−7</sup> C-m is kept in a uniform electric field of 10<sup>4</sup> N/C such that the dipole moment and the electric field are parallel. Calculate the potential energy of the dipole.','OR','An electric dipole of dipole moment '+v('p')+' is initially kept in a uniform electric field '+v('E')+' such that '+v('p')+' is perpendicular to '+v('E')+'. Find the amount of work done in rotating the dipole to a position at which '+v('p')+' becomes antiparallel to '+v('E')+'.'],
+   a:'U = −6 × 10<sup>−3</sup> J. OR: W = +pE',
+   s:['U = −pE cos θ (½); θ = 0° (½); U = −(6 × 10<sup>−7</sup>)(10<sup>4</sup>) = −6 × 10<sup>−3</sup> J (1).','OR: W = −pE(cos θ<sub>2</sub> − cos θ<sub>1</sub>) (½); θ<sub>2</sub> = 180°, θ<sub>1</sub> = 90° (½); W = −pE(cos 180° − cos 90°) (½) = pE (½).'],
+   note:'Part (c) of a case study; it stands alone. Powers of ten restored from the Hindi version of the paper.'},
+  {c:'Capacitor with dielectric',src:'CBSE Board 2026 (compartment), 55/7/1, Q23',m:3,
+   q:['(a) Briefly explain the process of charging a parallel plate capacitor, when it is connected across a dc source.','(b) A capacitor, of capacitance C, plate area A and plate separation d is charged to V volts by a battery. The energy stored in it is U. After some time, the battery is disconnected and a slab of dielectric constant K, is inserted to fill the space between the plates of the capacitor. Let V′ and U′ now be the potential difference across the plates of the capacitor and the energy stored in it respectively. Find (V′/V) and (U′/U).'],
+   a:'(b) V′/V = 1/K, U′/U = 1/K',
+   s:['(a) (1) A battery across the plates sets up a potential difference and an electric field between them; charge flows (current for a short time) until the potential difference equals the battery voltage, then the current becomes zero.','(b) C′ = KC (½). Charge is conserved: CV = KCV′, so V′/V = 1/K (½). U′/U = (½C′V′<sup>2</sup>)/(½CV<sup>2</sup>) (½) = K(1/K)<sup>2</sup> = 1/K (½).']},
+  {c:'Energy and combination',src:'CBSE Board 2023, 55/1/2, Q30',m:3,
+   q:['A 100 μF capacitor is charged by a 12 V battery.','(a) How much electrostatic energy is stored by the capacitor ?','(b) The capacitor is disconnected from the battery and connected in parallel to another uncharged 100 μF capacitor. What is the electrostatic energy stored by the system ?'],
+   a:'(a) 7.2 mJ (b) 3.6 mJ',
+   s:['(a) U = ½CV<sup>2</sup> (½) = ½ × 100 × 10<sup>−6</sup> × 12<sup>2</sup> = 72 × 10<sup>−4</sup> J = 7.2 mJ (½).','(b) C<sub>eq</sub> = C<sub>1</sub> + C<sub>2</sub> = 200 μF (½); Q = CV = 100 × 10<sup>−6</sup> × 12 = 12 × 10<sup>−4</sup> C (½); U = Q<sup>2</sup>/2C<sub>eq</sub> (½) = (12 × 10<sup>−4</sup>)<sup>2</sup>/(2 × 200 × 10<sup>−6</sup>) = 3.6 mJ (½).'],
+   note:'Half of the energy is lost as heat when the charge is shared.'}]},
+
+{id:'ch14',n:14,title:'Semiconductor Electronics',
+ formulas:[
+  {g:'Energy bands',items:[
+   ['Band gap E<sub>g</sub>','Conductor: E<sub>g</sub> ≈ 0 (bands overlap); semiconductor: E<sub>g</sub> < 3 eV; insulator: E<sub>g</sub> > 3 eV',''],
+   ['Typical band gaps','Si 1.1 eV; Ge 0.71 eV; C (diamond) 5.4 eV','Smaller gap → more carriers at room temperature']]},
+  {g:'Carrier concentrations',items:[
+   ['Intrinsic semiconductor','n<sub>e</sub> = n<sub>h</sub> = n<sub>i</sub>','n<sub>i</sub> rises with temperature'],
+   ['Thermal equilibrium (doped too)','n<sub>e</sub> n<sub>h</sub> = n<sub>i</sub><sup>2</sup>','Use it to find the minority carrier density'],
+   ['n-type','n<sub>e</sub> ≈ N<sub>D</sub> ≫ n<sub>h</sub>','Pentavalent donors: P, As, Sb'],
+   ['p-type','n<sub>h</sub> ≈ N<sub>A</sub> ≫ n<sub>e</sub>','Trivalent acceptors: B, Al, Ga, In'],
+   ['Energy to free the donor electron','≈ 0.01 eV (Ge), ≈ 0.05 eV (Si)','Donor level lies just below the conduction band']]},
+  {g:'p-n junction diode',items:[
+   ['Threshold (cut-in) voltage','≈ 0.7 V (Si), ≈ 0.2 V (Ge)','Current rises sharply after it in forward bias'],
+   ['Effective barrier','Forward bias: V<sub>0</sub> − V ; Reverse bias: V<sub>0</sub> + V','V<sub>0</sub> = barrier potential'],
+   ['Dynamic resistance','r<sub>d</sub> = ΔV/ΔI','Ratio of small changes on the V-I curve'],
+   ['Typical currents','Forward: mA (majority carriers); Reverse: μA (minority carriers)','Reverse current is nearly constant until breakdown']]},
+  {g:'Rectifiers',items:[
+   ['Half-wave output frequency','f<sub>out</sub> = f<sub>in</sub>','50 Hz mains → 50 Hz pulses'],
+   ['Full-wave output frequency','f<sub>out</sub> = 2f<sub>in</sub>','50 Hz mains → 100 Hz pulses'],
+   ['Diodes used','Half-wave: 1 ; centre-tap full-wave: 2','In full-wave, one diode is forward biased and the other reverse biased in each half cycle']]}],
+ derivations:[
+  {t:'Energy band picture of solids',goal:'Explain metal, semiconductor and insulator using bands.',steps:[
+   'In a crystal the energy levels of atoms spread into bands; the outer electrons fill the valence band',
+   'The next higher band is the conduction band; the gap between them is E<sub>g</sub>',
+   'Metal: the bands overlap (or the conduction band is partly filled), so electrons move freely',
+   'Insulator: E<sub>g</sub> > 3 eV; at room temperature almost no electron can cross the gap',
+   'Semiconductor: E<sub>g</sub> < 3 eV; some electrons cross by thermal energy, leaving holes in the valence band',
+   'At 0 K a pure semiconductor behaves as an insulator'],
+   res:'Draw three diagrams: overlapping bands, small gap (Si 1.1 eV), large gap (diamond 5.4 eV)'},
+  {t:'Formation of a p-n junction',goal:'Explain diffusion, drift, the depletion layer and the barrier potential.',steps:[
+   'Holes are more concentrated on the p-side, electrons on the n-side',
+   'Due to this concentration gradient, holes diffuse to the n-side and electrons to the p-side: diffusion current',
+   'They leave behind immobile ions: negative acceptor ions on the p-side, positive donor ions on the n-side',
+   'This region, empty of free carriers, is the depletion layer (a space-charge region)',
+   'The ions set up an electric field from n to p, which sweeps minority carriers across: drift current, opposite to diffusion current',
+   'The resulting potential difference across the layer is the barrier potential; equilibrium is reached when drift current = diffusion current'],
+   res:'No net current in equilibrium; barrier ≈ 0.7 V (Si)'},
+  {t:'Diode in forward and reverse bias',goal:'Effect of the applied voltage V on the barrier and the current.',steps:[
+   'Forward bias: p-side to the + terminal, n-side to the − terminal',
+   'The applied field opposes the barrier field: barrier falls to V<sub>0</sub> − V and the depletion layer narrows',
+   'Majority carriers diffuse across in large numbers: current of a few mA, rising sharply above the threshold voltage',
+   'Reverse bias: n-side to the + terminal, p-side to the − terminal',
+   'The barrier rises to V<sub>0</sub> + V and the depletion layer widens',
+   'Only minority carriers drift across: a small current (μA) that hardly changes with voltage until breakdown'],
+   res:'Diode conducts well in forward bias and almost not at all in reverse bias'},
+  {t:'V-I characteristics of a p-n junction diode',goal:'Circuits and graph.',steps:[
+   'Forward circuit: battery through a rheostat (potential divider), voltmeter across the diode, milliammeter in series',
+   'Reverse circuit: battery reversed, voltmeter across the diode, microammeter in series',
+   'Vary V in small steps and record I',
+   'Forward graph: almost no current until the threshold (≈ 0.7 V for Si), then I rises very steeply',
+   'Reverse graph: small, nearly constant current (μA) until the breakdown voltage, where it rises suddenly',
+   'Dynamic resistance from the graph: r<sub>d</sub> = ΔV/ΔI'],
+   res:'Draw both circuits and the full V-I curve with the threshold and breakdown marked'},
+  {t:'Half-wave rectifier',goal:'Convert AC to pulsating DC with one diode.',steps:[
+   'AC from a transformer secondary is applied across a diode in series with a load resistor R<sub>L</sub>',
+   'Positive half cycle: the diode is forward biased and conducts; voltage appears across R<sub>L</sub>',
+   'Negative half cycle: the diode is reverse biased; no current, no output',
+   'Output is one pulse per cycle, always in one direction'],
+   res:'Output frequency = input frequency; draw input and output waveforms'},
+  {t:'Full-wave rectifier (centre-tap)',goal:'Use both halves of the AC cycle with two diodes.',steps:[
+   'The centre tap of the transformer secondary is the reference; diodes D<sub>1</sub> and D<sub>2</sub> connect the two ends to the load R<sub>L</sub>',
+   'First half cycle: one end A is positive with respect to the centre tap, so D<sub>1</sub> conducts and D<sub>2</sub> is reverse biased',
+   'Second half cycle: end B becomes positive, so D<sub>2</sub> conducts and D<sub>1</sub> is reverse biased',
+   'In both halves the current through R<sub>L</sub> flows in the same direction',
+   'Output: pulsating DC with two pulses per input cycle'],
+   res:'Output frequency = 2 × input frequency (100 Hz from 50 Hz mains)'}],
+ concepts:[
+  'Semiconductors have resistivity between metals and insulators; their conductivity rises with temperature (more electrons cross the gap).',
+  'In a pure (intrinsic) semiconductor electrons and holes are equal in number; holes move in the valence band.',
+  'Doping with a pentavalent element gives n-type (donor level just below the conduction band); trivalent gives p-type (acceptor level just above the valence band).',
+  'An extrinsic semiconductor is electrically neutral: the extra carriers are balanced by the fixed ions.',
+  'In n-type, electrons stay the majority even though recombination goes on, because donors keep supplying electrons while holes come only from thermal generation.',
+  'The depletion layer contains immobile ions, not free carriers.',
+  'Forward bias lowers the barrier and narrows the depletion layer; reverse bias raises the barrier and widens it.',
+  'A diode lets current pass mainly in one direction, which is why it can rectify AC.'],
+ mistakes:[
+  'Saying n-type is negatively charged. It is neutral.',
+  'Saying germanium has the larger band gap. Si 1.1 eV > Ge 0.71 eV.',
+  'Calling the depletion layer “full of carriers”. It is depleted of carriers; only ions remain.',
+  'Mixing up the currents: forward current is due to majority carriers (diffusion), reverse current to minority carriers (drift).',
+  'Writing the full-wave output frequency as 50 Hz for 50 Hz mains. It is 100 Hz.',
+  'Using n<sub>e</sub> = n<sub>h</sub> for a doped semiconductor. Use n<sub>e</sub>n<sub>h</sub> = n<sub>i</sub><sup>2</sup>.'],
+ checks:[
+  ['Which impurity makes Si n-type: B, Al, P or In?','P (pentavalent)'],
+  ['Majority carriers in p-type?','Holes'],
+  ['Forward bias: depletion layer width?','Decreases'],
+  ['Reverse bias current is due to?','Minority carriers (drift)'],
+  ['Full-wave output frequency for 50 Hz input?','100 Hz'],
+  ['Pure Ge is heated. Conductivity?','Increases (more electron-hole pairs)'],
+  ['Barrier potential region is called?','Depletion layer'],
+  ['Why is Si preferred over Ge for devices?','Larger band gap, so a smaller reverse (leakage) current and better behaviour at higher temperatures']],
+ questions:[
+  {c:'Energy bands',src:'CBSE Board 2023 (compartment), 55/C/1, Q18',m:1,ar:true,
+   q:['<b>Assertion (A) :</b> Silicon is preferred over germanium for making semiconductor devices.','<b>Reason (R) :</b> The energy gap for germanium is more than the energy gap for silicon.'],
+   a:'(c) A is true, but R is false',s:['Scheme: (c). Ge has the smaller gap (≈ 0.71 eV) than Si (≈ 1.1 eV).']},
+  {c:'Energy bands',src:'CBSE Board 2024, 55/2/1, Q21',m:2,
+   q:['How does the energy gap of an intrinsic semiconductor effectively change when doped with a (a) trivalent impurity, and (b) pentavalent impurity ? Justify your answer in each case.'],
+   a:'Decreases in both cases',
+   s:['(a) Trivalent: decreases (½); an acceptor energy level forms just above the top of the valence band (½).','(b) Pentavalent: decreases (½); a donor level forms just below the bottom of the conduction band (½).','Scheme: credit for the justification if a band diagram is drawn.'],
+   note:'“Effective gap decreases” is CBSE’s wording; NCERT talks of donor and acceptor levels instead.'},
+  {c:'Intrinsic semiconductor',src:'CBSE Board 2025 (compartment), 55/S/1, Q16',m:1,ar:true,
+   q:['<b>Assertion (A) :</b> The electrical conductivity of a pure Ge crystal increases with increase in its temperature.','<b>Reason (R) :</b> The number of electrons excited by thermal excitation from the valence band to the conduction band, in a semiconductor, increases with increase in temperature.'],
+   a:'(A) Both true, and R explains A',s:['Scheme: (A).']},
+  {c:'Extrinsic semiconductor',src:'CBSE Board 2024, 55/3/1, Q12',m:1,
+   q:['Si is doped with a pentavalent element. The energy required to set the additional electron free is about :'],
+   o:['(A) 0·01 eV','(B) 0·05 eV','(C) 0·72 eV','(D) 1·1 eV'],a:'(B) 0·05 eV',s:['Scheme gives the option. (0.01 eV is the value for Ge.)']},
+  {c:'Extrinsic semiconductor',src:'CBSE Board 2025, 55/6/1, Q21',m:2,
+   q:['In an n-type semiconductor electron-hole combination is a continuous process at room temperature. Yet the electron concentration is always greater than the hole concentration in it. Explain.'],
+   a:'Donors supply extra electrons; holes come only from thermal generation',
+   s:['(2) In a doped semiconductor the conduction electrons come from the donors as well as from intrinsic generation, while the holes come only from the intrinsic source.'],
+   note:'The scheme gives the 2 marks for this explanation as a whole. You can add that recombination removes electrons and holes in equal numbers, so the excess of electrons remains.'},
+  {c:'p-n junction formation',src:'CBSE Board 2024 (compartment), 55/S/3, Q17',m:2,
+   q:['Explain the terms depletion layer and potential barrier for a junction diode and their formation.'],
+   a:'Depletion layer = space-charge region of immobile ions; barrier = potential difference across it',
+   s:['Depletion layer (1): due to the concentration gradient, holes diffuse from p to n (and electrons from n to p), leaving immobile ionised acceptors (negative) on the p-side and donors (positive) on the n-side; this space-charge region on both sides is the depletion layer.','Potential barrier (1): the positive space charge on the n-side and negative space charge on the p-side set up a potential difference across the junction, called the potential barrier.']},
+  {c:'Biasing',src:'CBSE Board 2024 (compartment), 55/S/1, Q11',m:1,
+   q:['Which of the following statements is not true for a p-n junction diode under reverse bias ?'],
+   o:['(A) The current is almost independent of the applied voltage.','(B) Holes flow from p-side to n-side.','(C) Electric field in the depletion region increases.','(D) n-side of the junction is connected to +ve terminal and p-side to –ve terminal of the battery.'],
+   a:'(B)',s:['Scheme gives the option. In reverse bias, majority holes are pulled away from the junction; only minority carriers drift.']},
+  {c:'Rectifier',src:'CBSE Board 2023, 55/3/1, Q25',m:2,
+   q:['Explain the property of a p-n junction which makes it suitable for rectifying alternating voltages. Differentiate between a half-wave and a full-wave rectifier.'],
+   a:'It conducts only in forward bias (one-way device)',
+   s:['Property (1): the p-n junction conducts in forward bias only (it is a unidirectional device).','Difference (1): a half-wave rectifier gives output for only one half of the input cycle; a full-wave rectifier gives output for both halves. Full credit also for the two output waveforms.']}]}
+];
+
+/* ===== RENDERING ===== */
+const $=s=>document.querySelector(s);
+const TABS=[['f','Formulas'],['d','Derivations'],['c','Concepts'],['q','Board questions'],['t','Self-test']];
+let cur=CH[0], tab='f', qf='All', deck=[], di=0, flip=false, got=0, again=0;
+
+function art(){
+  const s=$('#art');let h='';
+  const A=[150,105],B=[270,105];
+  for(const k of [-70,-45,-25,-10,10,25,45,70]){
+    h+=`<path d="M${A[0]} ${A[1]} C ${A[0]+20} ${A[1]+k*1.6}, ${B[0]-20} ${B[1]+k*1.6}, ${B[0]} ${B[1]}" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".8"/>`;
+  }
+  for(const k of [-1,1]){
+    h+=`<path d="M${A[0]} ${A[1]} C ${A[0]-60} ${A[1]+k*30}, ${A[0]-110} ${A[1]+k*60}, ${A[0]-140} ${A[1]+k*95}" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/>`;
+    h+=`<path d="M${B[0]} ${B[1]} C ${B[0]+60} ${B[1]+k*30}, ${B[0]+110} ${B[1]+k*60}, ${B[0]+140} ${B[1]+k*95}" fill="none" stroke="#7f95cf" stroke-width="1.6" opacity=".6"/>`;
+  }
+  h+=`<circle cx="${A[0]}" cy="${A[1]}" r="22" fill="#e0115f"/><text x="${A[0]}" y="${A[1]+9}" text-anchor="middle" fill="#fff" font-size="28" font-weight="700">+</text>`;
+  h+=`<circle cx="${B[0]}" cy="${B[1]}" r="22" fill="#ffffff"/><text x="${B[0]}" y="${B[1]+9}" text-anchor="middle" fill="#0b1f4b" font-size="30" font-weight="700">−</text>`;
+  s.innerHTML=h;
+}
+
+function chips(){
+  $('#chs').innerHTML=CH.map(c=>`<button data-ch="${c.id}" aria-pressed="${c===cur}">Ch ${c.n} <span>${c.title}</span></button>`).join('');
+  $('#tabs').innerHTML=TABS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('');
+}
+
+function formulas(c){
+  return `<div class="lead"><h2>${c.title}: formula sheet</h2><p>${c.formulas.reduce((a,g)=>a+g.items.length,0)} formulas</p></div>
+  <div class="grid">${c.formulas.map(g=>`<section class="card"><h3>${g.g}</h3>${g.items.map(([n,f,s])=>`<div class="f"><div class="fn">${n}</div><div class="fx">${f}</div>${s?`<div class="fs">${s}</div>`:''}</div>`).join('')}</section>`).join('')}</div>`;
+}
+
+function derivs(c){
+  const lbl=c.id==='ch14'?'diagrams and explanations':'derivations';
+  return `<div class="lead"><h2>${c.title}: ${lbl}</h2><p>Open one, try the next line yourself, then tap Next step.</p></div>
+  ${c.derivations.map((d,i)=>`<details class="d" data-i="${i}"><summary>${d.t}</summary><div class="dbody"><p class="goal">${d.goal}</p>
+  <ol class="steps">${d.steps.map((s,j)=>`<li class="${j?'hide':''}">${s}</li>`).join('')}</ol>
+  <div class="res hide">Result: ${d.res}</div>
+  <div class="row"><button class="btn p" data-act="next">Next step</button><button class="btn" data-act="all">Show all</button><button class="btn" data-act="reset">Hide again</button></div></div></details>`).join('')}`;
+}
+
+function concepts(c){
+  return `<div class="lead"><h2>${c.title}: key ideas</h2><p>Read once before the paper.</p></div>
+  <div class="two"><section class="card"><h3>Key concepts</h3><ul class="pts">${c.concepts.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+  <section class="card"><h3>Common mistakes</h3><ul class="pts mist">${c.mistakes.map(x=>`<li>${x}</li>`).join('')}</ul></section></div>`;
+}
+
+function questions(c){
+  const cs=['All',...new Set(c.questions.map(q=>q.c))];
+  if(!cs.includes(qf))qf='All';
+  const L=c.questions.filter(q=>qf==='All'||q.c===qf);
+  return `<div class="lead"><h2>${c.title}: board questions</h2><p>${c.questions.length} CBSE board PYQs · tap a question for the marking-scheme answer</p></div>
+  <div class="filter">${cs.map(x=>`<button data-qf="${x}" aria-pressed="${x===qf}">${x}</button>`).join('')}</div>
+  ${L.map(q=>`<article class="q" tabindex="0" role="button" aria-expanded="false"><div class="qh"><b>${q.c}</b><span>${q.src} · ${q.m} mark${q.m>1?'s':''}</span></div>
+  ${q.ar?'<p class="small">Assertion-Reason: (A) both true, R explains A · (B) both true, R does not explain A · (C) A true, R false · (D) A false, R false</p>':''}
+  ${q.q.map(p=>`<p>${p}</p>`).join('')}${q.o?`<div class="opts">${q.o.map(o=>`<span>${o}</span>`).join('')}</div>`:''}
+  <div class="ansb"><p><b>Answer:</b> ${q.a}</p>${q.s.map(s=>`<p>${s}</p>`).join('')}${q.note?`<p class="note">Note: ${q.note}</p>`:''}</div></article>`).join('')}`;
+}
+
+function buildDeck(c){
+  const f=[];
+  c.formulas.forEach(g=>g.items.forEach(([n,x])=>f.push({k:'Formula',front:n,back:x})));
+  c.checks.forEach(([a,b])=>f.push({k:'Quick check',front:a,back:b}));
+  for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]]}
+  deck=f;di=0;flip=false;got=0;again=0;
+}
+
+function test(c){
+  if(!deck.length||deck.c!==c.id){buildDeck(c);deck.c=c.id}
+  const done=di>=deck.length;
+  const pct=Math.round(100*Math.min(di,deck.length)/deck.length);
+  if(done)return `<div class="fc"><div class="lead"><h2>Self-test done</h2></div><div class="card"><p style="font-size:20px;font-weight:700">Knew ${got} of ${deck.length}.</p><p>${again?`${again} card${again>1?'s':''} to revise again. Look at the formula sheet and the key ideas, then try once more.`:'Every card known. Great revision.'}</p><div class="row"><button class="btn p" data-act="restart">Shuffle and start again</button></div></div></div>`;
+  const d=deck[di];
+  return `<div class="fc"><div class="lead"><h2>${c.title}: self-test</h2><p>Card ${di+1} of ${deck.length}</p></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="score"><span>Knew: ${got}</span><span>Revise again: ${again}</span></div>
+  <button class="card3 ${flip?'back':''}" data-act="flip" aria-live="polite"><div><div class="side">${d.k} · ${flip?'answer':'tap to see the answer'}</div><div class="txt">${flip?d.back:d.front}</div>${flip?`<div class="small" style="margin-top:10px">${d.front}</div>`:''}</div></button>
+  <div class="row" style="justify-content:center">${flip?'<button class="btn p" data-act="knew">I knew it</button><button class="btn" data-act="again">Revise again</button>':'<button class="btn p" data-act="flip">Show answer</button><button class="btn" data-act="skip">Skip</button>'}</div>
+  <p class="small" style="text-align:center">Scores reset when you close the page.</p></div>`;
+}
+
+function render(){
+  chips();
+  const c=cur;
+  $('#main').innerHTML={f:formulas,d:derivs,c:concepts,q:questions,t:test}[tab](c);
+}
+
+function go(id){const c=CH.find(x=>x.id===id);if(c&&c!==cur){cur=c;qf='All';deck=[]}render()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,article.q');if(!b)return;
+  if(b.dataset.ch){location.hash=b.dataset.ch;return}
+  if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo({top:$('nav.tabs').offsetTop,behavior:'auto'});return}
+  if(b.dataset.qf){qf=b.dataset.qf;render();return}
+  if(b.matches('article.q')){b.classList.toggle('open');b.setAttribute('aria-expanded',b.classList.contains('open'));return}
+  const a=b.dataset.act;if(!a)return;
+  const det=b.closest('details');
+  if(det){
+    const li=[...det.querySelectorAll('ol.steps li')],r=det.querySelector('.res');
+    if(a==='next'){const h=li.find(x=>x.classList.contains('hide'));if(h)h.classList.remove('hide');else r.classList.remove('hide')}
+    if(a==='all'){li.forEach(x=>x.classList.remove('hide'));r.classList.remove('hide')}
+    if(a==='reset'){li.forEach((x,j)=>x.classList.toggle('hide',j>0));r.classList.add('hide')}
+    return;
+  }
+  if(a==='flip'){flip=!flip}
+  if(a==='knew'){got++;di++;flip=false}
+  if(a==='again'){again++;di++;flip=false}
+  if(a==='skip'){di++;flip=false}
+  if(a==='restart'){deck=[]}
+  render();
+});
+document.addEventListener('keydown',e=>{
+  const q=e.target.closest&&e.target.closest('article.q');
+  if(q&&(e.key==='Enter'||e.key===' ')){e.preventDefault();q.click()}
+});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+
+if(typeof module!=='undefined'&&typeof window==='undefined'){module.exports={CH,formulas,derivs,concepts,questions,art};}
+else{document.documentElement.classList.add('js');go(location.hash.slice(1)||CH[0].id);}
+}
+</script>
+</body>
+</html>
